@@ -203,8 +203,8 @@ button:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
   display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:5px;
   font-size:8px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;
 }
-.status-badge.ok{background:#e4ede1;color:#526c51}
-.status-badge.off{background:#f1e0db;color:#975346}
+.status-badge.ok{background:#dfe9dc;color:#3f5b3e}
+.status-badge.off{background:#f2ddd7;color:#8d4438}
 .receipt{display:grid;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(229,219,204,.9)}
 .receipt-line{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:#786e62}
 .receipt-line b{color:#2e2a25;font-weight:600;text-align:right}
@@ -242,6 +242,107 @@ button:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+.control-group{display:flex;flex-direction:column;gap:4px}
+.control-label{color:#8f8476;font-size:8px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding-left:2px}
+.review-controls{align-items:flex-end}
+.inline button.active{background:#f1e7d7;color:#7b6546}
+.photo-bubble.service-card img{height:245px}
+.photo-bubble.minimal-home img{height:178px}
+.photo-bubble.minimal-home .caption{text-align:center}
+.photo-bubble.minimal-home .display{font-size:27px}
+.photo-bubble.gallery-home img{height:300px}
+.photo-bubble.digital-home img{height:220px}
+.digital-slot{margin-top:10px;border:1px solid rgba(178,139,85,.26);border-radius:8px;padding:9px 10px;background:rgba(178,139,85,.06)}
+.digital-slot span{display:block;color:#95836d;font-size:8px;letter-spacing:.14em;text-transform:uppercase}
+.digital-slot b{display:block;margin-top:3px;font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink)}
+.digital-slot small{display:block;margin-top:2px;color:#8f8374;font-size:10px}
+.gallery-bubble{width:86%;max-width:86%;padding:5px}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.work-tile{border:0;background:#eee5d8;padding:0;border-radius:5px;overflow:hidden;text-align:left;cursor:pointer;color:var(--ink)}
+.work-tile img{display:block;width:100%;height:148px;object-fit:cover;transition:transform .2s}
+.work-tile:hover img{transform:scale(1.025)}
+.work-tile span{display:block;padding:6px 7px 7px;font-size:9px;line-height:1.25;background:var(--bubble)}
+.work-tile b{display:block;font-weight:600;font-size:10px}
+.work-tile small{display:block;color:var(--muted);font-size:8px;margin-top:2px}
+.confirmation{padding:2px 0 0}
+.confirm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(229,219,204,.9);margin-bottom:11px}
+.confirm-brand{display:flex;align-items:center;gap:7px;color:#817564;font-size:8px;letter-spacing:.15em;text-transform:uppercase}
+.confirm-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#1f1c18;color:var(--gold-soft);font-family:var(--serif);font-size:15px}
+.confirm-stamp{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(178,139,85,.45);border-radius:50%;color:var(--gold);font-family:var(--serif);font-size:21px;margin:2px auto 11px}
+.confirm-details{margin-top:10px}
+.booking-status-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.booking-list-card .display{font-size:23px}
+.history-mark{color:#9b8e7d;font-size:9px;letter-spacing:.08em}
+.phone.theme-editorial{--paper:#f3ecdf;--bubble:#fffaf1;--bubble-user:#e4d6c3;--line:#deceba;--gold:#9f7747}
+.phone.theme-editorial .display{letter-spacing:-.035em}
+.phone.theme-noir{
+  --paper:#171513;--paper-deep:#1d1a17;--bubble:#25211d;--bubble-user:#342b22;
+  --ink:#f5ede2;--muted:#b3a695;--line:#3c342b;--gold:#c7a36a;--gold-soft:#dbc39b;--tg:#6ec8f2;
+  --ok:#a9c5a6;--danger:#dc8e7d;
+}
+.phone.theme-noir .statusbar{background:#171513;color:#f5ede2}
+.phone.theme-noir .signal i,.phone.theme-noir .battery i{background:#f5ede2}
+.phone.theme-noir .battery{border-color:#f5ede2}
+.phone.theme-noir .battery:after{background:#f5ede2}
+.phone.theme-noir .tg-header{background:#1d1a17;border-color:#332d26}
+.phone.theme-noir .header-name,.phone.theme-noir .header-menu{color:#f5ede2}
+.phone.theme-noir .bot-tag{background:#342d26;color:#cabca8}
+.phone.theme-noir .header-status{color:#a99c8b}
+.phone.theme-noir .avatar{background:#2b2620;border-color:#5a4935}
+.phone.theme-noir .chat{background:radial-gradient(circle at 12% 8%,rgba(178,139,85,.08),transparent 38%),linear-gradient(145deg,rgba(178,139,85,.05),transparent 55%),var(--paper)}
+.phone.theme-noir .date-divider{background:#25211d;color:#b3a695}
+.phone.theme-noir .bubble{background:var(--bubble);color:var(--ink)}
+.phone.theme-noir .msg.user .bubble{background:var(--bubble-user)}
+.phone.theme-noir .body{color:#d8ccbc}
+.phone.theme-noir .meta{color:#b3a695;border-color:#3c342b}
+.phone.theme-noir .inline{background:#3c342b;border-color:#3c342b}
+.phone.theme-noir .inline button{background:#25211d;color:var(--tg)}
+.phone.theme-noir .inline button:hover{background:#2e2923}
+.phone.theme-noir .inline button.active{background:#3a3024;color:#e5c99c}
+.phone.theme-noir .inline button.counter,.phone.theme-noir .inline button.quiet{color:#a99c8b}
+.phone.theme-noir .reply{background:#1d1a17;border-color:#3c342b}
+.phone.theme-noir .reply button{background:#2c2721;color:#f5ede2;box-shadow:0 1px 0 #0b0a09}
+.phone.theme-noir .composer{background:#1d1a17;border-color:#3c342b}
+.phone.theme-noir .composer-field{background:#25211d;border-color:#3c342b;color:#a99c8b}
+.phone.theme-noir .composer-icon,.phone.theme-noir .composer-mic{color:#b3a695}
+.phone.theme-noir .composer-mic{background:#342d26}
+.phone.theme-noir .receipt,.phone.theme-noir .confirm-top{border-color:#3c342b}
+.phone.theme-noir .receipt-line{color:#b3a695}
+.phone.theme-noir .receipt-line b{color:#f5ede2}
+.phone.theme-noir .small-note{color:#a99c8b}
+.phone.theme-noir .metric{border-color:#3c342b;background:#211e1a}
+.phone.theme-noir .metric strong{color:#f5ede2}
+.phone.theme-noir .metric span{color:#a99c8b}
+.phone.theme-noir .admin-row,.phone.theme-noir .admin-line{border-color:#3c342b}
+.phone.theme-noir .admin-row b,.phone.theme-noir .admin-line b{color:#f5ede2}
+.phone.theme-noir .admin-row small,.phone.theme-noir .admin-row .time,.phone.theme-noir .admin-line span{color:#a99c8b}
+.phone.theme-noir .admin-row .price{color:#d5b783}
+.phone.theme-noir .status-badge.ok{background:#2f3b2d;color:#b8d2b3}
+.phone.theme-noir .status-badge.off{background:#422a25;color:#e0a291}
+.phone.theme-noir .work-tile{background:#2a2520;color:#f5ede2}
+.phone.theme-noir .work-tile span{background:#25211d}
+.phone.theme-noir .work-tile small{color:#a99c8b}
+.phone.theme-noir .digital-slot{border-color:#4a3d2d;background:#2a241d}
+.phone.theme-noir .digital-slot b{color:#f5ede2}
+.phone.theme-noir .digital-slot small{color:#b3a695}
+.phone.theme-noir .confirm-brand{color:#b3a695}
+.phone.theme-noir .confirm-mark{background:#342d26}
+.phone.theme-noir .history-mark{color:#a99c8b}
+@media (max-width:760px){
+  .review-controls{display:grid;grid-template-columns:1fr auto;gap:6px;width:100%;align-items:end;overflow:visible}
+  .review-controls::-webkit-scrollbar{display:none}
+  .control-label{display:none}
+  .control-group{grid-column:1/-1;flex:0 0 auto;width:100%}
+  .control-group .segmented{width:100%}
+  .control-group .segmented button{flex:1;padding:6px;font-size:9px}
+  #modeToggle{grid-column:1;justify-self:start}
+  #reset{grid-column:2;justify-self:end}
+  .segmented{flex:0 0 auto}
+}
+
+.status-badge.neutral{background:#ece5da;color:#5f574d}
+.phone.theme-noir .status-badge.neutral{background:#332e27;color:#c4b6a3}
+
 </style>
 </head>
 <body>
@@ -250,13 +351,25 @@ button:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
     <div class="review-copy">
       <p class="review-eyebrow">Visual direction · Telegram booking bot</p>
       <h1>MAISON ÉLAN <span style="color:#b28b55;font-size:.48em;letter-spacing:.08em;white-space:nowrap">/ quiet luxury</span></h1>
-      <p>Три варианта первого экрана и полный клиентский сценарий. Прототип имитирует Telegram: шрифт, фон чата и цвет кнопок в реальном боте задаёт клиент.</p>
+      <p>Три темы и четыре композиции главного экрана. Полный клиентский сценарий, галерея, записи и уведомления. Прототип имитирует Telegram: шрифт, фон чата и цвет кнопок в реальном боте задаёт клиент.</p>
     </div>
     <div class="review-controls">
-      <div class="segmented" aria-label="Вариант главного экрана">
-        <button type="button" data-concept="A" class="active">01 Milk</button>
-        <button type="button" data-concept="B">02 Editorial</button>
-        <button type="button" data-concept="C">03 Noir</button>
+      <div class="control-group">
+        <span class="control-label">Тема</span>
+        <div class="segmented" aria-label="Тема оформления">
+          <button type="button" data-theme="milk" class="active">Milk</button>
+          <button type="button" data-theme="editorial">Editorial</button>
+          <button type="button" data-theme="noir">Noir</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="control-label">Главный экран</span>
+        <div class="segmented" aria-label="Композиция главного экрана">
+          <button type="button" data-home="original" class="active">Original</button>
+          <button type="button" data-home="minimal">Minimal</button>
+          <button type="button" data-home="gallery">Gallery</button>
+          <button type="button" data-home="digital">Digital</button>
+        </div>
       </div>
       <button type="button" class="ghost" id="modeToggle">Кабинет мастера</button>
       <button type="button" class="ghost" id="reset">Сбросить</button>
@@ -303,81 +416,91 @@ button:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
 <script>
 const SERVICE = {
   manicure: {
-    id: "manicure",
-    n: "01",
-    title: "Маникюр с покрытием",
-    category: "Nail ritual",
-    price: "4 500 ₽",
-    duration: "1 ч 30 мин",
-    image: "assets/manicure.webp",
-    alt: "Маникюр в нюдовых оттенках",
+    id: "manicure", n: "01", cat: "nails", title: "Маникюр с покрытием",
+    category: "Nail ritual", price: "4 500 ₽", duration: "1 ч 30 мин",
+    image: "assets/manicure.webp", alt: "Маникюр в нюдовых оттенках",
     short: "Аппаратная обработка, укрепление и глянцевое покрытие в спокойной нюдовой гамме.",
     includes: "Снятие · укрепление · уход за кутикулой"
   },
   pedicure: {
-    id: "pedicure",
-    n: "02",
-    title: "Педикюр",
-    category: "Foot ritual",
-    price: "5 200 ₽",
-    duration: "1 ч 45 мин",
-    image: "assets/pedicure.webp",
-    alt: "Педикюр в светлых тонах",
+    id: "pedicure", n: "02", cat: "nails", title: "Педикюр",
+    category: "Foot ritual", price: "5 200 ₽", duration: "1 ч 45 мин",
+    image: "assets/pedicure.webp", alt: "Педикюр в светлых тонах",
     short: "Деликатная обработка стоп и ногтей, тёплый уход и мягкий массаж.",
     includes: "Обработка · покрытие · массаж"
   },
   extensions: {
-    id: "extensions",
-    n: "03",
-    title: "Наращивание ногтей",
-    category: "Sculpt",
-    price: "6 800 ₽",
-    duration: "2 ч",
-    image: "assets/extensions.webp",
-    alt: "Скульптурное наращивание ногтей",
+    id: "extensions", n: "03", cat: "nails", title: "Наращивание ногтей",
+    category: "Sculpt", price: "6 800 ₽", duration: "2 ч",
+    image: "assets/extensions.webp", alt: "Скульптурное наращивание ногтей",
     short: "Скульптурное моделирование формы, укрепление и деликатный хром-финиш.",
     includes: "Форма · моделирование · дизайн"
   },
   brows: {
-    id: "brows",
-    n: "04",
-    title: "Оформление бровей",
-    category: "Brow architecture",
-    price: "3 400 ₽",
-    duration: "45 мин",
-    image: "assets/brows.webp",
-    alt: "Архитектура бровей",
+    id: "brows", n: "04", cat: "brows", title: "Оформление бровей",
+    category: "Brow architecture", price: "3 400 ₽", duration: "45 мин",
+    image: "assets/brows.webp", alt: "Архитектура бровей",
     short: "Архитектура формы, окрашивание и укладка с акцентом на естественность.",
     includes: "Форма · окрашивание · укладка"
+  },
+  lashes: {
+    id: "lashes", n: "05", cat: "lashes", title: "Ламинирование ресниц",
+    category: "Lash ritual", price: "4 200 ₽", duration: "1 ч",
+    image: "assets/lashes.webp", alt: "Ламинирование ресниц",
+    short: "Мягкий изгиб, питание и аккуратная укладка натуральных ресниц.",
+    includes: "Уход · изгиб · окрашивание"
   }
 };
 
+const SERVICE_CATS = [
+  { key: "all", label: "Все" },
+  { key: "nails", label: "Ногти" },
+  { key: "brows", label: "Брови" },
+  { key: "lashes", label: "Ресницы" }
+];
+
 const DATES = [
-  { key: "2026-12-05", label: "сб, 5 дек", day: "5 декабря", short: "5 дек" },
-  { key: "2026-12-06", label: "вс, 6 дек", day: "6 декабря", short: "6 дек" },
-  { key: "2026-12-07", label: "пн, 7 дек", day: "7 декабря", short: "7 дек" },
-  { key: "2026-12-08", label: "вт, 8 дек", day: "8 декабря", short: "8 дек" },
-  { key: "2026-12-09", label: "ср, 9 дек", day: "9 декабря", short: "9 дек" }
+  { key: "2026-12-05", label: "сб, 5 дек", day: "5 декабря" },
+  { key: "2026-12-06", label: "вс, 6 дек", day: "6 декабря" },
+  { key: "2026-12-07", label: "пн, 7 дек", day: "7 декабря" },
+  { key: "2026-12-08", label: "вт, 8 дек", day: "8 декабря" },
+  { key: "2026-12-09", label: "ср, 9 дек", day: "9 декабря" }
 ];
 const TIMES = ["10:00", "11:30", "13:00", "14:30", "16:00", "18:30"];
 const BUSY = {"2026-12-05": ["13:00"], "2026-12-06": ["10:00"], "2026-12-08": ["13:00"]};
 const NO_SLOTS = "2026-12-07";
+
 const PORTFOLIO = [
-  { title: "Nude gloss", cat: "Маникюр", image: "assets/manicure.webp", alt: "Нюдовый маникюр", text: "Прозрачный нюд с сатиновым финишем и тонким золотым акцентом." },
-  { title: "Chrome sculpt", cat: "Наращивание", image: "assets/extensions.webp", alt: "Хром на ногтях", text: "Скульптурная форма, жидкий хром и графитовая подложка." },
-  { title: "Brow architecture", cat: "Брови", image: "assets/brows.webp", alt: "Оформление бровей", text: "Мягкая архитектура формы и натуральное окрашивание." },
-  { title: "Spa pedicure", cat: "Педикюр", image: "assets/pedicure.webp", alt: "Спа-педикюр", text: "Тишина, тёплый уход и деликатная работа с формой." },
-  { title: "Studio mood", cat: "Атмосфера", image: "assets/hero.webp", alt: "Атмосфера студии", text: "Свет, камень и шёлк — пространство, в котором хочется остаться." }
+  { id: "w1", serviceId: "manicure", cat: "nails", title: "Nude gloss", image: "assets/manicure.webp", alt: "Нюдовый маникюр", text: "Прозрачный нюд с сатиновым финишем и тонким золотым акцентом." },
+  { id: "w2", serviceId: "extensions", cat: "nails", title: "Chrome sculpt", image: "assets/extensions.webp", alt: "Хром на ногтях", text: "Скульптурная форма, жидкий хром и графитовая подложка." },
+  { id: "w3", serviceId: "brows", cat: "brows", title: "Brow architecture", image: "assets/brows.webp", alt: "Оформление бровей", text: "Мягкая архитектура формы и натуральное окрашивание." },
+  { id: "w4", serviceId: "pedicure", cat: "nails", title: "Spa pedicure", image: "assets/pedicure.webp", alt: "Спа-педикюр", text: "Тишина, тёплый уход и деликатная работа с формой." },
+  { id: "w5", serviceId: "lashes", cat: "lashes", title: "Lash veil", image: "assets/lashes.webp", alt: "Ламинирование ресниц", text: "Естественный изгиб, лёгкость и ухоженный взгляд без лишнего." }
 ];
 
-const INITIAL = {
-  concept: "A", mode: "client", screen: "home",
-  serviceId: "manicure", date: "2026-12-05", time: "11:30",
-  booking: "active", reschedule: false, portfolio: 0, portfolioCat: "all",
-  echo: "/start"
-};
+const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
 
-let state = {...INITIAL};
+function makeBookings() {
+  return [
+    { id: "bk1", serviceId: "manicure", date: "2026-12-05", time: "11:30", status: "upcoming" },
+    { id: "bk2", serviceId: "brows", date: "2026-12-12", time: "16:00", status: "upcoming" },
+    { id: "bk3", serviceId: "pedicure", date: "2026-11-14", time: "14:30", status: "completed" },
+    { id: "bk4", serviceId: "extensions", date: "2026-10-02", time: "10:00", status: "cancelled" }
+  ];
+}
+
+function freshState() {
+  return {
+    theme: "milk", home: "original", mode: "client", screen: "home",
+    serviceId: "manicure", date: "2026-12-05", time: "11:30",
+    servicesCat: "all", servicesView: "cards",
+    portfolioCat: "all", workId: null, myTab: "upcoming",
+    selectedBookingId: "bk1", reschedule: false, lastAction: "created",
+    bookings: makeBookings(), echo: "/start"
+  };
+}
+
+let state = freshState();
 let history = [];
 let toastTimer = null;
 
@@ -386,24 +509,34 @@ const reply = document.getElementById("replyKeyboard");
 const toastEl = document.getElementById("toast");
 const phone = document.getElementById("phone");
 const modeToggle = document.getElementById("modeToggle");
-const conceptButtons = [...document.querySelectorAll("[data-concept]")];
+const themeButtons = [...document.querySelectorAll("[data-theme]")];
+const homeButtons = [...document.querySelectorAll("[data-home]")];
 
-function snap(){ return JSON.parse(JSON.stringify(state)); }
-function service(){ return SERVICE[state.serviceId] || SERVICE.manicure; }
-function dateMeta(key=state.date){ return DATES.find(d => d.key === key) || DATES[0]; }
-function isBusy(time, key=state.date){ return (BUSY[key] || []).includes(time); }
-function money(value){ return value; }
+function snap() { return JSON.parse(JSON.stringify(state)); }
+function serviceById(id) { return SERVICE[id] || SERVICE.manicure; }
+function currentService() { return serviceById(state.serviceId); }
+function dateMeta(key = state.date) { return DATES.find(d => d.key === key) || DATES[0]; }
+function prettyDate(key) {
+  const d = new Date(key + "T12:00:00");
+  if (Number.isNaN(d.getTime())) return key;
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+}
+function isBusy(time, key = state.date) { return (BUSY[key] || []).includes(time); }
+function selectedBooking() {
+  return state.bookings.find(b => b.id === state.selectedBookingId) || state.bookings[0];
+}
+function bookingService(booking) { return serviceById(booking ? booking.serviceId : state.serviceId); }
 
 function go(screen, patch = {}, options = {}) {
   hideToast();
   if (options.remember !== false) history.push(snap());
-  state = {...state, ...patch, screen, echo: options.echo || null};
+  state = { ...state, ...patch, screen, echo: options.echo || null };
   render();
 }
 function back() {
   hideToast();
   if (!history.length) {
-    go(state.mode === "admin" ? "adminHome" : "home", {}, {remember:false});
+    go(state.mode === "admin" ? "adminHome" : "home", {}, { remember: false });
     return;
   }
   state = history.pop();
@@ -439,46 +572,25 @@ function inline(rows) {
   return `<div class="inline">${items}</div>`;
 }
 function statusBadge(status) {
-  return status === "cancelled"
-    ? `<span class="status-badge off">Отменена</span>`
-    : `<span class="status-badge ok">Подтверждена</span>`;
+  if (status === "cancelled") return `<span class="status-badge off">Отменена</span>`;
+  if (status === "completed") return `<span class="status-badge neutral">Завершена</span>`;
+  return `<span class="status-badge ok">Подтверждена</span>`;
 }
-function serviceSummary(s, withIncludes = false) {
+function summaryHtml(s, dateKey, time) {
   return `<div class="receipt">
     <div class="receipt-line"><span>Услуга</span><b>${s.title}</b></div>
-    <div class="receipt-line"><span>Дата</span><b>${dateMeta().day}</b></div>
-    <div class="receipt-line"><span>Время</span><b>${state.time}</b></div>
+    <div class="receipt-line"><span>Дата</span><b>${prettyDate(dateKey)}</b></div>
+    <div class="receipt-line"><span>Время</span><b>${time}</b></div>
     <div class="receipt-line"><span>Стоимость</span><b>${s.price}</b></div>
-    <div class="receipt-line"><span>Длительность</span><b>${s.duration}</b></div>
-  </div>${withIncludes ? `<div class="small-note">${s.includes}</div>` : ""}`;
+    <div class="receipt-line"><span>Продолжительность</span><b>${s.duration}</b></div>
+  </div>`;
+}
+function bookingCard(booking) {
+  const s = bookingService(booking);
+  return textBubble(`<div class="booking-status-line"><div class="kicker">${prettyDate(booking.date)} · ${booking.time}</div>${statusBadge(booking.status)}</div><div class="display">${s.title}</div><div class="meta">${s.duration} · ${s.price}<br>MAISON ÉLAN · Патриаршие</div>`, "booking-list-card");
 }
 
-function screenHome() {
-  const s = service();
-  if (state.concept === "B") {
-    return [
-      { html: textBubble(`<div class="kicker">Частное ателье красоты</div><div class="display">Алина<br>Ковалёва</div><div class="body">Неспешный ритуал ухода на Патриарших. Маникюр, педикюр и брови — без спешки, в тишине и с вниманием к деталям.</div><div class="meta">Москва · Малый Козихинский пер., 7<br>ежедневно 10:00–21:00</div>`) },
-      { html: photoBubble("assets/hero.webp", "Атмосфера студии MAISON ÉLAN", `<div class="kicker">Пространство</div><div class="display">Тихий люкс<br>в деталях.</div><div class="body">Свет, камень, шёлк и стерильность. Здесь не бывает очереди — только ваше время.</div>`, "wide") },
-      { html: inline([
-        [{label:"Записаться", route:"services"}],
-        [{label:"Услуги", route:"services"}, {label:"Портфолио", route:"portfolio"}],
-        [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
-        [{label:"Помощь", route:"help"}]
-      ]) }
-    ];
-  }
-  if (state.concept === "C") {
-    return [
-      { html: photoBubble("assets/hero.webp", "Тёмный баннер студии", `<div class="kicker">MAISON ÉLAN · private studio</div><div class="display">Тишина.<br>Точность.<br>Красота.</div><div class="body">Закрытое ателье для тех, кто ценит редкие вещи и точное время.</div><div class="meta">Москва · Патриаршие<br>по предварительной записи</div>`, "dark-card") },
-      { html: inline([
-        [{label:"Записаться", route:"services"}],
-        [{label:"Услуги", route:"services"}],
-        [{label:"Портфолио", route:"portfolio"}],
-        [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
-        [{label:"Помощь", route:"help"}]
-      ]) }
-    ];
-  }
+function screenHomeMilk() {
   return [
     { html: photoBubble("assets/hero.webp", "Атмосфера ателье MAISON ÉLAN", `<div class="kicker">MAISON ÉLAN · private beauty atelier</div><div class="display">Красота,<br>в которой<br>узнают вас.</div><div class="body">Маникюр, педикюр и архитектура бровей у Алины Ковалёвой. Спокойный люкс, стерильность и время только для вас.</div><div class="meta">Москва · Патриаршие<br>ежедневно 10:00–21:00</div>`) },
     { html: inline([
@@ -490,23 +602,117 @@ function screenHome() {
   ];
 }
 
-function screenServices() {
-  const rows = Object.values(SERVICE).map(s => [{label:`${s.title} · ${s.price}`, route:"service", data:{id:s.id}}]);
-  rows.push([{label:"Портфолио", route:"portfolio"}, {label:"В меню", route:"home"}]);
+function screenHomeEditorial() {
   return [
-    { html: textBubble(`<div class="kicker">Коллекция</div><div class="display">Ритуалы<br>для вас.</div><div class="body">Четыре формата — от спокойного нюда до скульптурного акцента. Выберите услугу, чтобы открыть детали и свободное время.</div><div class="meta">Стоимость указана без доплат за сложный дизайн.</div>`) },
-    { html: inline(rows) }
+    { html: textBubble(`<div class="kicker">Частное ателье красоты</div><div class="display">Алина<br>Ковалёва</div><div class="body">Неспешный ритуал ухода на Патриарших. Маникюр, педикюр и брови — без спешки, в тишине и с вниманием к деталям.</div><div class="meta">Москва · Малый Козихинский пер., 7<br>ежедневно 10:00–21:00</div>`) },
+    { html: photoBubble("assets/hero.webp", "Атмосфера студии MAISON ÉLAN", `<div class="kicker">Пространство</div><div class="display">Тихий люкс<br>в деталях.</div><div class="body">Свет, камень, шёлк и стерильность. Здесь не бывает очереди — только ваше время.</div>`, "wide") },
+    { html: inline([
+      [{label:"Записаться", route:"services"}],
+      [{label:"Услуги", route:"services"}, {label:"Портфолио", route:"portfolio"}],
+      [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
+      [{label:"Помощь", route:"help"}]
+    ]) }
   ];
 }
 
+function screenHomeNoir() {
+  return [
+    { html: photoBubble("assets/hero.webp", "Тёмный баннер студии", `<div class="kicker">MAISON ÉLAN · private studio</div><div class="display">Тишина.<br>Точность.<br>Красота.</div><div class="body">Закрытое ателье для тех, кто ценит редкие вещи и точное время.</div><div class="meta">Москва · Патриаршие<br>по предварительной записи</div>`, "dark-card") },
+    { html: inline([
+      [{label:"Записаться", route:"services"}],
+      [{label:"Услуги", route:"services"}],
+      [{label:"Портфолио", route:"portfolio"}],
+      [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
+      [{label:"Помощь", route:"help"}]
+    ]) }
+  ];
+}
+
+function screenHomeMinimal() {
+  return [
+    { html: photoBubble("assets/home-minimal.webp", "Минималистичный натюрморт MAISON ÉLAN", `<div class="kicker">MAISON ÉLAN</div><div class="display">Меньше,<br>но лучше.</div><div class="body">Маникюр, педикюр и брови — без лишнего. Только ваше время и точная работа.</div><div class="meta">Патриаршие · ежедневно 10:00–21:00</div>`, "minimal-home") },
+    { html: inline([
+      [{label:"Записаться", route:"services"}],
+      [{label:"Услуги", route:"services"}, {label:"Портфолио", route:"portfolio"}],
+      [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
+      [{label:"Помощь", route:"help"}]
+    ]) }
+  ];
+}
+
+function screenHomeGallery() {
+  return [
+    { html: photoBubble("assets/home-gallery.webp", "Интерьер студии MAISON ÉLAN", `<div class="kicker">MAISON ÉLAN · Патриаршие</div><div class="display">Свет, в котором<br>хочется остаться.</div><div class="body">Пространство тишины и точных деталей. Запись открыта на декабрь.</div><div class="meta">Маникюр · педикюр · брови · ресницы</div>`, "gallery-home") },
+    { html: inline([
+      [{label:"Записаться", route:"services"}],
+      [{label:"Услуги", route:"services"}, {label:"Портфолио", route:"portfolio"}],
+      [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
+      [{label:"Помощь", route:"help"}]
+    ]) }
+  ];
+}
+
+function screenHomeDigital() {
+  return [
+    { html: photoBubble("assets/manicure.webp", "Современный премиальный уход", `<div class="kicker">MAISON ÉLAN · booking</div><div class="display">Ваше время.<br>Уже сегодня.</div><div class="body">Выберите ритуал и удобное окно. Подтверждение придёт в этот чат.</div><div class="digital-slot"><span>Ближайшее окно</span><b>сегодня · 13:00</b><small>Маникюр с покрытием · 1 ч 30 мин</small></div>`, "digital-home") },
+    { html: inline([
+      [{label:"Записаться на этой неделе", route:"services"}],
+      [{label:"Услуги", route:"services"}, {label:"Портфолио", route:"portfolio"}],
+      [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
+      [{label:"Помощь", route:"help"}]
+    ]) }
+  ];
+}
+
+function screenHome() {
+  if (state.home === "minimal") return screenHomeMinimal();
+  if (state.home === "gallery") return screenHomeGallery();
+  if (state.home === "digital") return screenHomeDigital();
+  if (state.theme === "editorial") return screenHomeEditorial();
+  if (state.theme === "noir") return screenHomeNoir();
+  return screenHomeMilk();
+}
+
+function screenServices() {
+  const items = Object.values(SERVICE).filter(s => state.servicesCat === "all" || s.cat === state.servicesCat);
+  const parts = [
+    { html: textBubble(`<div class="kicker">Коллекция · ${items.length} услуг</div><div class="display">Ритуалы<br>для вас.</div><div class="body">От спокойного нюда до выразительного акцента. Выберите услугу и удобное время.</div><div class="meta">Цены указаны без доплат за сложный дизайн.</div>`) }
+  ];
+  const catRows = [];
+  for (let i = 0; i < SERVICE_CATS.length; i += 2) {
+    catRows.push(SERVICE_CATS.slice(i, i + 2).map(c => ({
+      label: c.label, route: "servicesCat", data: { cat: c.key },
+      cls: state.servicesCat === c.key ? "active" : ""
+    })));
+  }
+  catRows.push([{ label: "Карточки", route: "servicesView", data: { view: "cards" }, cls: state.servicesView === "cards" ? "active" : "" }, { label: "Список", route: "servicesView", data: { view: "index" }, cls: state.servicesView === "index" ? "active" : "" }]);
+  parts.push({ html: inline(catRows) });
+
+  if (state.servicesView === "index") {
+    const rows = items.map(s => [{ label: `${s.title} · ${s.price}`, route: "service", data: { id: s.id } }]);
+    rows.push([{ label: "Портфолио", route: "portfolio" }, { label: "В меню", route: "home" }]);
+    parts.push({ html: inline(rows) });
+    return parts;
+  }
+
+  items.forEach(s => {
+    parts.push({ html: photoBubble(s.image, s.alt, `<div class="kicker">${s.n} / ${s.category}</div><div class="display">${s.title}</div><div class="body">${s.short}</div><div class="receipt"><div class="receipt-line"><span>Стоимость</span><b>${s.price}</b></div><div class="receipt-line"><span>Время</span><b>${s.duration}</b></div></div><div class="small-note">${s.includes}</div>`, "service-card") });
+    parts.push({ html: inline([
+      [{ label: "Выбрать услугу", route: "dates", data: { id: s.id } }],
+      [{ label: "Подробнее", route: "service", data: { id: s.id } }, { label: "В меню", route: "home" }]
+    ]) });
+  });
+  return parts;
+}
+
 function screenService() {
-  const s = service();
+  const s = currentService();
   return [
     { html: photoBubble(s.image, s.alt, `<div class="kicker">${s.n} / ${s.category}</div><div class="display">${s.title}</div><div class="body">${s.short}</div><div class="receipt"><div class="receipt-line"><span>Стоимость</span><b>${s.price}</b></div><div class="receipt-line"><span>Время</span><b>${s.duration}</b></div></div><div class="small-note">${s.includes}</div>`) },
     { html: inline([
-      [{label:"Выбрать услугу", route:"dates"}],
-      [{label:"Другая услуга", route:"services"}, {label:"Назад", route:"back"}],
-      [{label:"В меню", route:"home"}]
+      [{ label: "Выбрать услугу", route: "dates" }],
+      [{ label: "Другая услуга", route: "services" }, { label: "Назад", route: "back" }],
+      [{ label: "В меню", route: "home" }]
     ]) }
   ];
 }
@@ -514,11 +720,11 @@ function screenService() {
 function screenDates() {
   const rows = [];
   for (let i = 0; i < DATES.length; i += 2) {
-    rows.push(DATES.slice(i, i + 2).map(d => ({label:d.label, route:"date", data:{date:d.key}})));
+    rows.push(DATES.slice(i, i + 2).map(d => ({ label: d.label, route: "date", data: { date: d.key } })));
   }
-  rows.push([{label:"Назад", route:"back"}, {label:"В меню", route:"home"}]);
+  rows.push([{ label: "Назад", route: "back" }, { label: "В меню", route: "home" }]);
   return [
-    { html: textBubble(`<div class="kicker">${state.reschedule ? "Перенос визита" : "Шаг 1 из 3"}</div><div class="display">${state.reschedule ? "Выберите<br>новую дату." : "Когда вам<br>удобно?"}</div><div class="body">${service().title} · ${service().duration}</div><div class="small-note">Свободные окна обновляются после каждого подтверждения.</div>`) },
+    { html: textBubble(`<div class="kicker">${state.reschedule ? "Перенос визита" : "Шаг 1 из 3"}</div><div class="display">${state.reschedule ? "Выберите<br>новую дату." : "Когда вам<br>удобно?"}</div><div class="body">${currentService().title} · ${currentService().duration}</div><div class="small-note">Свободные окна обновляются после каждого подтверждения.</div>`) },
     { html: inline(rows) }
   ];
 }
@@ -528,15 +734,14 @@ function screenTimes() {
   const noSlots = state.date === NO_SLOTS;
   const rows = [];
   if (!noSlots) {
-    const free = TIMES.filter(t => !isBusy(t));
     for (let i = 0; i < TIMES.length; i += 2) {
-      rows.push(TIMES.slice(i, i + 2).map(t => ({label:t, route:"time", data:{time:t}, cls:isBusy(t) ? "quiet" : ""})));
+      rows.push(TIMES.slice(i, i + 2).map(t => ({ label: t, route: "time", data: { time: t }, cls: isBusy(t) ? "quiet" : "" })));
     }
   }
-  rows.push([{label:"Другая дата", route:"dates"}, {label:"Назад", route:"back"}]);
+  rows.push([{ label: "Другая дата", route: "dates" }, { label: "Назад", route: "back" }]);
   const body = noSlots
-    ? `<div class="kicker">${meta.label} · ${service().title}</div><div class="display">Свободных<br>окон нет.</div><div class="body">На этот день всё занято. Выберите другую дату — я покажу ближайшие окна.</div>`
-    : `<div class="kicker">${meta.label} · ${service().title}</div><div class="display">Выберите<br>время.</div><div class="body">Продолжительность визита — ${service().duration}. Все окна указаны по московскому времени.</div><div class="small-note">Если слот только что заняли, бот предложит другое время.</div>`;
+    ? `<div class="kicker">${meta.label} · ${currentService().title}</div><div class="display">Свободных<br>окон нет.</div><div class="body">На этот день всё занято. Выберите другую дату — я покажу ближайшие окна.</div>`
+    : `<div class="kicker">${meta.label} · ${currentService().title}</div><div class="display">Выберите<br>время.</div><div class="body">Продолжительность визита — ${currentService().duration}. Все окна указаны по московскому времени.</div><div class="small-note">Если слот только что заняли, бот предложит другое время.</div>`;
   return [
     { html: textBubble(body) },
     { html: inline(rows) }
@@ -545,93 +750,151 @@ function screenTimes() {
 
 function screenConfirm() {
   return [
-    { html: textBubble(`<div class="kicker">Шаг 3 из 3</div><div class="display">Проверьте<br>детали.</div>${serviceSummary(service())}<div class="small-note">Отменить запись можно в разделе «Мои записи».</div>`) },
+    { html: textBubble(`<div class="kicker">Шаг 3 из 3</div><div class="display">Проверьте<br>детали.</div>${summaryHtml(currentService(), state.date, state.time)}<div class="small-note">Отменить запись можно в разделе «Мои записи».</div>`) },
     { html: inline([
-      [{label:state.reschedule ? "Подтвердить перенос" : "Подтвердить запись", route:"confirm"}],
-      [{label:"Изменить время", route:"times"}, {label:"Назад", route:"back"}],
-      [{label:"В меню", route:"home"}]
+      [{ label: state.reschedule ? "Подтвердить перенос" : "Подтвердить запись", route: "confirm" }],
+      [{ label: "Изменить время", route: "times" }, { label: "Назад", route: "back" }],
+      [{ label: "В меню", route: "home" }]
     ]) }
   ];
 }
 
+function commitBooking() {
+  const nextBookings = state.bookings.map(b => ({ ...b }));
+  let bookingId = state.selectedBookingId;
+  if (state.reschedule) {
+    const target = nextBookings.find(b => b.id === state.selectedBookingId);
+    if (target) {
+      target.serviceId = state.serviceId;
+      target.date = state.date;
+      target.time = state.time;
+      target.status = "upcoming";
+      bookingId = target.id;
+      state.lastAction = "rescheduled";
+    }
+  } else {
+    bookingId = "bk-" + Date.now();
+    nextBookings.unshift({ id: bookingId, serviceId: state.serviceId, date: state.date, time: state.time, status: "upcoming" });
+    state.lastAction = "created";
+  }
+  go("success", { bookings: nextBookings, selectedBookingId: bookingId });
+}
+
 function screenSuccess() {
-  const s = service();
-  const moved = state.reschedule;
+  const booking = selectedBooking();
+  const s = bookingService(booking);
+  const moved = state.lastAction === "rescheduled";
+  const date = booking ? booking.date : state.date;
+  const time = booking ? booking.time : state.time;
   return [
-    { html: textBubble(`<div class="kicker">${moved ? "Визит перенесён" : "Готово"}</div><div class="display">${moved ? "Новое время<br>закреплено." : "Вы записаны."}</div><div class="body">${s.title}</div>${serviceSummary(s, true)}<div class="small-note">Напомню за 24 часа и за 3 часа. Если планы изменятся — запись можно перенести или отменить.</div>`) },
+    { html: textBubble(`<div class="confirmation"><div class="confirm-top"><div class="confirm-brand"><span class="confirm-mark">M</span> MAISON ÉLAN</div>${statusBadge("upcoming")}</div><div class="confirm-stamp">✦</div><div class="kicker">${moved ? "Визит перенесён" : "Запись оформлена"}</div><div class="display">${moved ? "Новое время<br>закреплено." : "Спасибо,<br>что выбрали нас."}</div><div class="body">${moved ? "Новое время уже в вашем расписании." : "Будем ждать вас в ателье. Подготовим всё к вашему визиту."}</div><div class="confirm-details">${summaryHtml(s, date, time)}</div><div class="small-note">Напомним за 24 часа и за 3 часа. Изменить или отменить визит можно в «Моих записях».</div></div>`) },
     { html: inline([
-      [{label:"Добавить в календарь", route:"calendar"}],
-      [{label:"Мои записи", route:"my"}, {label:"В меню", route:"home"}],
-      [{label:"Примеры напоминаний", route:"notifications"}]
+      [{ label: "Мои записи", route: "my" }],
+      [{ label: "Вернуться в меню", route: "home" }]
     ]) }
   ];
 }
 
 function screenMy() {
-  const s = service();
-  const cancelled = state.booking === "cancelled";
-  const top = `<div class="kicker">Мои записи</div><div style="margin-bottom:8px">${statusBadge(state.booking)}</div><div class="display">${cancelled ? "Запись<br>отменена." : "Ваш<br>визит."}</div>`;
-  if (cancelled) {
-    return [
-      { html: textBubble(`${top}<div class="body">${s.title}</div><div class="small-note">Если захотите вернуться — выберите новый слот. Свободные окна могли измениться.</div>`) },
-      { html: inline([[{label:"Записаться снова", route:"services"}], [{label:"В меню", route:"home"}]]) }
-    ];
-  }
-  return [
-    { html: textBubble(`${top}<div class="body">${s.title}</div>${serviceSummary(s)}<div class="small-note">Мастер: Алина Ковалёва<br>Малый Козихинский пер., 7</div>`) },
+  const upcoming = state.bookings.filter(b => b.status === "upcoming");
+  const historyItems = state.bookings.filter(b => b.status === "completed" || b.status === "cancelled");
+  const items = state.myTab === "history" ? historyItems : upcoming;
+  const parts = [
+    { html: textBubble(`<div class="kicker">Мои записи</div><div class="display">${state.myTab === "history" ? "История<br>визитов." : "Ваши<br>визиты."}</div><div class="body">${state.myTab === "history" ? "Здесь остаются завершённые и отменённые записи." : "Всё, что запланировано. Можно перенести или отменить визит."}</div>`) },
     { html: inline([
-      [{label:"Перенести", route:"reschedule"}, {label:"Отменить", route:"cancelAsk", cls:"danger"}],
-      [{label:"Примеры напоминаний", route:"notifications"}],
-      [{label:"В меню", route:"home"}]
+      [{ label: `Предстоящие · ${upcoming.length}`, route: "myTab", data: { tab: "upcoming" }, cls: state.myTab === "upcoming" ? "active" : "" }, { label: `История · ${historyItems.length}`, route: "myTab", data: { tab: "history" }, cls: state.myTab === "history" ? "active" : "" }]
     ]) }
+  ];
+  if (!items.length) {
+    parts.push({ html: textBubble(`<div class="body">Пока здесь пусто. Самое время выбрать новый ритуал.</div>`) });
+  } else {
+    items.forEach(b => {
+      parts.push({ html: bookingCard(b) });
+      parts.push({ html: inline([[{ label: "Открыть запись", route: "booking", data: { id: b.id } }]]) });
+    });
+  }
+  parts.push({ html: inline([[{ label: "Новая запись", route: "services" }], [{ label: "Примеры уведомлений", route: "notifications" }, { label: "В меню", route: "home" }]]) });
+  return parts;
+}
+
+function screenBookingDetail() {
+  const booking = selectedBooking();
+  if (!booking) return screenMy();
+  const s = bookingService(booking);
+  const isUpcoming = booking.status === "upcoming";
+  const rows = [];
+  if (isUpcoming) {
+    rows.push([{ label: "Перенести", route: "reschedule" }, { label: "Отменить", route: "cancelAsk", cls: "danger" }]);
+  }
+  rows.push([{ label: "Назад", route: "back" }, { label: "В меню", route: "home" }]);
+  return [
+    { html: textBubble(`<div class="booking-status-line"><div class="kicker">Ваша запись</div>${statusBadge(booking.status)}</div><div class="display">${s.title}</div><div class="body">${booking.status === "completed" ? "Спасибо за визит. Будем рады видеть вас снова." : booking.status === "cancelled" ? "Эта запись была отменена." : "Всё готово. Если планы изменятся, вы можете перенести визит."}</div><div class="confirm-details">${summaryHtml(s, booking.date, booking.time)}</div><div class="small-note">MAISON ÉLAN · Малый Козихинский пер., 7</div>`) },
+    { html: inline(rows) }
   ];
 }
 
 function screenCancelAsk() {
+  const booking = selectedBooking();
+  const s = bookingService(booking);
   return [
-    { html: textBubble(`<div class="kicker">Отмена</div><div class="display">Отменить<br>запись?</div><div class="body">${service().title}<br>${dateMeta().day} · ${state.time}</div><div class="small-note">Слот снова станет доступен другим клиентам. Это действие нельзя отменить.</div>`) },
+    { html: textBubble(`<div class="kicker">Отмена</div><div class="display">Отменить<br>запись?</div><div class="body">${s.title}<br>${prettyDate(booking.date)} · ${booking.time}</div><div class="small-note">Слот снова станет доступен другим клиентам. Это действие нельзя отменить.</div>`) },
     { html: inline([
-      [{label:"Да, отменить", route:"cancel", cls:"danger"}],
-      [{label:"Оставить запись", route:"keep"}]
+      [{ label: "Да, отменить", route: "cancel", cls: "danger" }],
+      [{ label: "Оставить запись", route: "keep" }]
     ]) }
   ];
 }
 
 function screenCancelled() {
+  const booking = selectedBooking();
+  const s = bookingService(booking);
   return [
-    { html: textBubble(`<div class="kicker">Отмена</div><div class="display">Запись<br>отменена.</div><div class="body">${service().title}<br>${dateMeta().day} · ${state.time}</div><div class="small-note">Если захотите вернуться — выберите новый слот.</div>`) },
+    { html: textBubble(`<div class="kicker">Отмена</div><div class="display">Запись<br>отменена.</div><div class="body">${s.title}<br>${prettyDate(booking.date)} · ${booking.time}</div><div class="small-note">Если захотите вернуться — выберите новый слот в меню.</div>`) },
     { html: inline([
-      [{label:"Записаться снова", route:"services"}],
-      [{label:"В меню", route:"home"}]
+      [{ label: "Мои записи", route: "my" }],
+      [{ label: "В меню", route: "home" }]
     ]) }
   ];
 }
 
 function screenPortfolio() {
-  const cats = ["all", "Маникюр", "Педикюр", "Брови", "Наращивание"];
-  const items = state.portfolioCat === "all" ? PORTFOLIO : PORTFOLIO.filter(p => p.cat === state.portfolioCat);
-  const item = items[state.portfolio % items.length];
-  const index = (state.portfolio % items.length) + 1;
+  const items = PORTFOLIO.filter(p => state.portfolioCat === "all" || p.cat === state.portfolioCat);
   const catRows = [];
+  const cats = [{ key: "all", label: "Все" }, { key: "nails", label: "Ногти" }, { key: "brows", label: "Брови" }, { key: "lashes", label: "Ресницы" }];
   for (let i = 0; i < cats.length; i += 2) {
-    catRows.push(cats.slice(i, i + 2).map(c => ({label:c === "all" ? "Все работы" : c, route:"portfolioCat", data:{cat:c}, cls:c === state.portfolioCat ? "counter" : ""})));
+    catRows.push(cats.slice(i, i + 2).map(c => ({ label: c.label, route: "portfolioCat", data: { cat: c.key }, cls: state.portfolioCat === c.key ? "active" : "" })));
   }
-  catRows.push([{label:"←", route:"portfolioPrev"}, {label:"→", route:"portfolioNext"}]);
-  catRows.push([{label:"В меню", route:"home"}]);
+  catRows.push([{ label: "В меню", route: "home" }]);
+  const tiles = items.map(item => `<button type="button" class="work-tile" data-route="work" data-id="${item.id}"><img src="${item.image}" alt="${item.alt}"><span><b>${item.title}</b><small>${SERVICE[item.serviceId].title}</small></span></button>`).join("");
   return [
-    { html: photoBubble(item.image, item.alt, `<div class="kicker">${item.cat} · ${String(index).padStart(2,"0")} / ${String(items.length).padStart(2,"0")}</div><div class="display">${item.title}</div><div class="body">${item.text}</div>`) },
-    { html: inline(catRows) }
+    { html: textBubble(`<div class="kicker">Портфолио · ${items.length} работ</div><div class="display">Следы<br>вашего стиля.</div><div class="body">Реальные работы мастера. Нажмите на кадр, чтобы рассмотреть детали и записаться на услугу.</div>`) },
+    { html: inline(catRows) },
+    { html: `<div class="msg bot"><div class="bubble gallery-bubble"><div class="work-grid">${tiles}</div></div></div>` }
+  ];
+}
+
+function screenWork() {
+  const item = PORTFOLIO.find(p => p.id === state.workId) || PORTFOLIO[0];
+  const s = SERVICE[item.serviceId];
+  return [
+    { html: photoBubble(item.image, item.alt, `<div class="kicker">${s.category} · ${item.title}</div><div class="display">${item.title}</div><div class="body">${item.text}</div><div class="meta">${s.title}<br>${s.price} · ${s.duration}</div>`) },
+    { html: inline([
+      [{ label: "Записаться на эту услугу", route: "dates", data: { id: s.id } }],
+      [{ label: "Все работы", route: "portfolio" }, { label: "Назад", route: "back" }],
+      [{ label: "В меню", route: "home" }]
+    ]) }
   ];
 }
 
 function screenNotifications() {
   return [
-    { html: textBubble(`<div class="kicker">Как это выглядит</div><div class="display">Напоминания<br>без шума.</div><div class="body">Четыре примера уведомлений. В реальном боте они приходят в личный чат и не дублируются.</div>`) },
-    { html: textBubble(`<div class="kicker">За 24 часа</div><div class="body">Завтра в 11:30 — «Маникюр с покрытием». Ждём вас в MAISON ÉLAN. Если планы изменились, запись можно перенести.</div>`) },
-    { html: textBubble(`<div class="kicker">За 3 часа</div><div class="body">Сегодня в 11:30. Адрес: Малый Козихинский пер., 7. Пожалуйста, приходите за 5 минут — начнём без спешки.</div>`) },
+    { html: textBubble(`<div class="kicker">Как это выглядит</div><div class="display">Пять<br>касаний.</div><div class="body">Примеры сообщений в фирменном стиле. В реальном боте они приходят в личный чат и не дублируются.</div>`) },
+    { html: textBubble(`<div class="kicker">Запись оформлена</div><div class="body">Готово: 5 декабря, 11:30, «Маникюр с покрытием». Будем ждать вас в MAISON ÉLAN. Напомним заранее.</div>`) },
+    { html: textBubble(`<div class="kicker">За 24 часа</div><div class="body">Завтра в 11:30 — «Маникюр с покрытием». Адрес: Малый Козихинский пер., 7. Если планы изменились, запись можно перенести.</div>`) },
+    { html: textBubble(`<div class="kicker">За 3 часа</div><div class="body">Сегодня в 11:30. Пожалуйста, приходите за 5 минут — начнём без спешки. Если нужно, напишите мастеру.</div>`) },
     { html: textBubble(`<div class="kicker">Перенос</div><div class="body">Новое время закреплено: 6 декабря, 14:30. Напоминания обновлены.</div>`) },
     { html: textBubble(`<div class="kicker">Отмена</div><div class="body">Запись на 5 декабря, 11:30 отменена. Если захотите вернуться — выберите новый слот в меню.</div>`) },
-    { html: inline([[{label:"Мои записи", route:"my"}], [{label:"В меню", route:"home"}]]) }
+    { html: inline([[{ label: "Мои записи", route: "my" }], [{ label: "В меню", route: "home" }]]) }
   ];
 }
 
@@ -639,8 +902,8 @@ function screenContacts() {
   return [
     { html: textBubble(`<div class="kicker">Контакты</div><div class="display">MAISON<br>ÉLAN.</div><div class="body">Москва, Малый Козихинский переулок, 7<br>Патриаршие пруды</div><div class="meta">ежедневно 10:00–21:00<br>Telegram: @maison_elan</div><div class="small-note">Пожалуйста, приходите за 5 минут до визита.</div>`) },
     { html: inline([
-      [{label:"Написать мастеру", route:"write"}],
-      [{label:"Маршрут", route:"route"}, {label:"В меню", route:"home"}]
+      [{ label: "Написать мастеру", route: "write" }],
+      [{ label: "Маршрут", route: "route" }, { label: "В меню", route: "home" }]
     ]) }
   ];
 }
@@ -649,144 +912,86 @@ function screenHelp() {
   return [
     { html: textBubble(`<div class="kicker">Помощь</div><div class="display">Всё<br>просто.</div><div class="body">Записаться — выбрать услугу, дату и время.<br>Мои записи — перенести или отменить визит.<br>Портфолио — посмотреть работы мастера.</div><div class="meta">Если вопрос не про запись, напишите мастеру — отвечу лично.</div>`) },
     { html: inline([
-      [{label:"Записаться", route:"services"}],
-      [{label:"Написать мастеру", route:"write"}, {label:"В меню", route:"home"}]
+      [{ label: "Записаться", route: "services" }],
+      [{ label: "Написать мастеру", route: "write" }, { label: "В меню", route: "home" }]
     ]) }
   ];
 }
 
 function screenAdminHome() {
   return [
-    { html: textBubble(`<div class="kicker">Кабинет мастера · сегодня</div><div class="display">Добрый вечер,<br>Алина.</div><div class="body">Сегодня 4 записи. Ближайшая — 11:30, «Маникюр с покрытием».</div><div class="admin-grid"><div class="metric"><strong>4</strong><span>записи</span></div><div class="metric"><strong>18 400 ₽</strong><span>выручка</span></div><div class="metric"><strong>1</strong><span>свободное окно</span></div></div>`) },
+    { html: textBubble(`<div class="kicker">Кабинет мастера · сегодня</div><div class="display">Добрый день,<br>Алина.</div><div class="body">Сегодня 4 записи. Ближайшая — 11:30, «Маникюр с покрытием».</div><div class="admin-grid"><div class="metric"><strong>4</strong><span>записи</span></div><div class="metric"><strong>18 400 ₽</strong><span>выручка</span></div><div class="metric"><strong>1</strong><span>свободное окно</span></div></div>`) },
     { html: inline([
-      [{label:"Записи", route:"adminBookings"}, {label:"Расписание", route:"adminSchedule"}],
-      [{label:"Услуги", route:"adminServices"}, {label:"Клиенты", route:"adminClients"}],
-      [{label:"Статистика", route:"adminStats"}, {label:"Рассылка", route:"adminBroadcast"}],
-      [{label:"Оформление", route:"adminSettings"}],
-      [{label:"Клиентский режим", route:"switchClient", cls:"quiet"}]
+      [{ label: "Записи", route: "adminBookings" }, { label: "Расписание", route: "adminSchedule" }],
+      [{ label: "Услуги", route: "adminServices" }, { label: "Клиенты", route: "adminClients" }],
+      [{ label: "Статистика", route: "adminStats" }, { label: "Рассылка", route: "adminBroadcast" }],
+      [{ label: "Оформление", route: "adminSettings" }],
+      [{ label: "Клиентский режим", route: "switchClient", cls: "quiet" }]
     ]) }
   ];
 }
 
 function screenAdminBookings() {
   return [
-    { html: textBubble(`<div class="kicker">Сегодня · 4 декабря</div><div class="display">4 записи</div><div class="admin-list">
-      <div class="admin-row"><span class="time">11:30</span><span><b>Анна М.</b><small>Маникюр с покрытием</small></span><span class="price">4 500 ₽</span></div>
-      <div class="admin-row"><span class="time">14:30</span><span><b>Мария К.</b><small>Наращивание ногтей</small></span><span class="price">6 800 ₽</span></div>
-      <div class="admin-row"><span class="time">16:00</span><span><b>Софья Л.</b><small>Оформление бровей</small></span><span class="price">3 400 ₽</span></div>
-      <div class="admin-row"><span class="time">18:30</span><span><b>Ева Р.</b><small>Педикюр</small></span><span class="price">5 200 ₽</span></div>
-    </div><div class="small-note">Итого за день: 19 900 ₽ · 4 клиента</div>`) },
-    { html: inline([
-      [{label:"Все записи", route:"adminBookings"}],
-      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
-    ]) }
+    { html: textBubble(`<div class="kicker">Сегодня · 4 декабря</div><div class="display">4 записи</div><div class="admin-list"><div class="admin-row"><span class="time">11:30</span><span><b>Анна М.</b><small>Маникюр с покрытием</small></span><span class="price">4 500 ₽</span></div><div class="admin-row"><span class="time">14:30</span><span><b>Мария К.</b><small>Наращивание ногтей</small></span><span class="price">6 800 ₽</span></div><div class="admin-row"><span class="time">16:00</span><span><b>Софья Л.</b><small>Оформление бровей</small></span><span class="price">3 400 ₽</span></div><div class="admin-row"><span class="time">18:30</span><span><b>Ева Р.</b><small>Педикюр</small></span><span class="price">5 200 ₽</span></div></div><div class="small-note">Итого за день: 19 900 ₽ · 4 клиента</div>`) },
+    { html: inline([[{ label: "Все записи", route: "adminBookings" }], [{ label: "Назад", route: "back" }, { label: "В кабинет", route: "adminHome" }]]) }
   ];
 }
 
 function screenAdminServices() {
   return [
-    { html: textBubble(`<div class="kicker">Управление услугами</div><div class="display">Коллекция</div><div class="admin-list">
-      <div class="admin-line"><span>01 · Маникюр с покрытием</span><b>4 500 ₽</b></div>
-      <div class="admin-line"><span>02 · Педикюр</span><b>5 200 ₽</b></div>
-      <div class="admin-line"><span>03 · Наращивание ногтей</span><b>6 800 ₽</b></div>
-      <div class="admin-line"><span>04 · Оформление бровей</span><b>3 400 ₽</b></div>
-    </div><div class="small-note">Фото услуги и описание меняются без правок логики записи.</div>`) },
-    { html: inline([
-      [{label:"Добавить услугу", route:"adminServiceNew"}],
-      [{label:"Изменить цены", route:"adminPrices"}, {label:"Удалить", route:"adminServiceDelete", cls:"danger"}],
-      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
-    ]) }
+    { html: textBubble(`<div class="kicker">Управление услугами</div><div class="display">Коллекция</div><div class="admin-list"><div class="admin-line"><span>01 · Маникюр с покрытием</span><b>4 500 ₽</b></div><div class="admin-line"><span>02 · Педикюр</span><b>5 200 ₽</b></div><div class="admin-line"><span>03 · Наращивание ногтей</span><b>6 800 ₽</b></div><div class="admin-line"><span>04 · Оформление бровей</span><b>3 400 ₽</b></div><div class="admin-line"><span>05 · Ламинирование ресниц</span><b>4 200 ₽</b></div></div><div class="small-note">Фото услуги и описание меняются без правок логики записи.</div>`) },
+    { html: inline([[{ label: "Добавить услугу", route: "adminServiceNew" }], [{ label: "Изменить цены", route: "adminPrices" }, { label: "Удалить", route: "adminServiceDelete", cls: "danger" }], [{ label: "Назад", route: "back" }, { label: "В кабинет", route: "adminHome" }]]) }
   ];
 }
 
 function screenAdminServiceNew() {
   return [
-    { html: textBubble(`<div class="kicker">Новая услуга</div><div class="display">Добавить<br>ритуал.</div><div class="receipt">
-      <div class="receipt-line"><span>Название</span><b>Уход для рук</b></div>
-      <div class="receipt-line"><span>Цена</span><b>3 900 ₽</b></div>
-      <div class="receipt-line"><span>Длительность</span><b>1 час</b></div>
-      <div class="receipt-line"><span>Фото</span><b>Добавить обложку</b></div>
-    </div><div class="small-note">Форма показывает, как будет выглядеть управление без изменения текущей бизнес-логики.</div>`) },
-    { html: inline([
-      [{label:"Сохранить", route:"adminServiceSave"}],
-      [{label:"Отмена", route:"adminServices"}]
-    ]) }
+    { html: textBubble(`<div class="kicker">Новая услуга</div><div class="display">Добавить<br>ритуал.</div><div class="receipt"><div class="receipt-line"><span>Название</span><b>Уход для рук</b></div><div class="receipt-line"><span>Цена</span><b>3 900 ₽</b></div><div class="receipt-line"><span>Длительность</span><b>1 час</b></div><div class="receipt-line"><span>Фото</span><b>Добавить обложку</b></div></div><div class="small-note">Форма показывает, как будет выглядеть управление без изменения текущей бизнес-логики.</div>`) },
+    { html: inline([[{ label: "Сохранить", route: "adminServiceSave" }], [{ label: "Отмена", route: "adminServices" }]]) }
   ];
 }
 
 function screenAdminSchedule() {
   return [
-    { html: textBubble(`<div class="kicker">Расписание · декабрь</div><div class="display">5–9 декабря</div><div class="admin-list">
-      <div class="admin-line"><span>сб, 5 дек</span><b>6 окон · 1 занято</b></div>
-      <div class="admin-line"><span>вс, 6 дек</span><b>6 окон · 1 занято</b></div>
-      <div class="admin-line"><span>пн, 7 дек</span><b>выходной</b></div>
-      <div class="admin-line"><span>вт, 8 дек</span><b>6 окон · 0 занято</b></div>
-      <div class="admin-line"><span>ср, 9 дек</span><b>6 окон · 0 занято</b></div>
-    </div><div class="small-note">Генерация и удаление свободных окон — без изменения booked-записей.</div>`) },
-    { html: inline([
-      [{label:"Сгенерировать окна", route:"adminGenerate"}],
-      [{label:"Удалить свободные", route:"adminDeleteFree", cls:"danger"}],
-      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
-    ]) }
+    { html: textBubble(`<div class="kicker">Расписание · декабрь</div><div class="display">5–9 декабря</div><div class="admin-list"><div class="admin-line"><span>сб, 5 дек</span><b>6 окон · 1 занято</b></div><div class="admin-line"><span>вс, 6 дек</span><b>6 окон · 1 занято</b></div><div class="admin-line"><span>пн, 7 дек</span><b>выходной</b></div><div class="admin-line"><span>вт, 8 дек</span><b>6 окон · 0 занято</b></div><div class="admin-line"><span>ср, 9 дек</span><b>6 окон · 0 занято</b></div></div><div class="small-note">Генерация и удаление свободных окон — без изменения booked-записей.</div>`) },
+    { html: inline([[{ label: "Сгенерировать окна", route: "adminGenerate" }], [{ label: "Удалить свободные", route: "adminDeleteFree", cls: "danger" }], [{ label: "Назад", route: "back" }, { label: "В кабинет", route: "adminHome" }]]) }
   ];
 }
 
 function screenAdminClients() {
   return [
-    { html: textBubble(`<div class="kicker">Клиенты · 248</div><div class="display">Постоянные<br>гости.</div><div class="admin-list">
-      <div class="admin-row"><span class="time">АМ</span><span><b>Анна Морозова</b><small>4 визита · предпочитает нюд</small></span><span class="price">постоянная</span></div>
-      <div class="admin-row"><span class="time">МК</span><span><b>Мария Ким</b><small>2 визита · наращивание</small></span><span class="price">новая</span></div>
-      <div class="admin-row"><span class="time">СЛ</span><span><b>Софья Лебедева</b><small>7 визитов · брови</small></span><span class="price">VIP</span></div>
-    </div><div class="small-note">Заметки и чёрный список остаются в существующей логике.</div>`) },
-    { html: inline([
-      [{label:"Все клиенты", route:"adminClients"}],
-      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
-    ]) }
+    { html: textBubble(`<div class="kicker">Клиенты · 248</div><div class="display">Постоянные<br>гости.</div><div class="admin-list"><div class="admin-row"><span class="time">АМ</span><span><b>Анна Морозова</b><small>4 визита · предпочитает нюд</small></span><span class="price">постоянная</span></div><div class="admin-row"><span class="time">МК</span><span><b>Мария Ким</b><small>2 визита · наращивание</small></span><span class="price">новая</span></div><div class="admin-row"><span class="time">СЛ</span><span><b>Софья Лебедева</b><small>7 визитов · брови</small></span><span class="price">VIP</span></div></div><div class="small-note">Заметки и чёрный список остаются в существующей логике.</div>`) },
+    { html: inline([[{ label: "Все клиенты", route: "adminClients" }], [{ label: "Назад", route: "back" }, { label: "В кабинет", route: "adminHome" }]]) }
   ];
 }
 
 function screenAdminStats() {
   return [
     { html: textBubble(`<div class="kicker">Статистика · неделя</div><div class="display">18 400 ₽</div><div class="admin-grid"><div class="metric"><strong>12</strong><span>визитов</span></div><div class="metric"><strong>4,9</strong><span>средний чек</span></div><div class="metric"><strong>8</strong><span>новых</span></div></div><div class="admin-list"><div class="admin-line"><span>Популярная услуга</span><b>Маникюр</b></div><div class="admin-line"><span>Загрузка</span><b>76%</b></div><div class="admin-line"><span>Возвраты</span><b>64%</b></div></div><div class="small-note">Показатели демонстрационные, структура — как в текущей админке.</div>`) },
-    { html: inline([
-      [{label:"За неделю", route:"adminStats"}, {label:"За месяц", route:"adminStats"}],
-      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
-    ]) }
+    { html: inline([[{ label: "За неделю", route: "adminStats" }, { label: "За месяц", route: "adminStats" }], [{ label: "Назад", route: "back" }, { label: "В кабинет", route: "adminHome" }]]) }
   ];
 }
 
 function screenAdminBroadcast() {
   return [
     { html: textBubble(`<div class="kicker">Рассылка · 248 получателей</div><div class="display">Тихое<br>напоминание.</div><div class="body">«Добрый вечер. В декабре появились два новых окна — 8 и 9 декабря. Если хотите встать в лист ожидания, ответьте на это сообщение.»</div><div class="small-note">Перед отправкой мастер видит текст, аудиторию и подтверждение. Заблокировавшие бота исключаются.</div>`) },
-    { html: inline([
-      [{label:"Проверить и отправить", route:"adminBroadcastConfirm"}],
-      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
-    ]) }
+    { html: inline([[{ label: "Проверить и отправить", route: "adminBroadcastConfirm" }], [{ label: "Назад", route: "back" }, { label: "В кабинет", route: "adminHome" }]]) }
   ];
 }
 
 function screenAdminBroadcastConfirm() {
   return [
     { html: textBubble(`<div class="kicker">Подтверждение</div><div class="display">Отправить<br>248 гостям?</div><div class="body">Сообщение уйдёт только тем, кто не заблокировал бота. Это действие нельзя отменить.</div><div class="receipt"><div class="receipt-line"><span>Получатели</span><b>248</b></div><div class="receipt-line"><span>Текст</span><b>2 строки</b></div><div class="receipt-line"><span>Подпись</span><b>MAISON ÉLAN</b></div></div>`) },
-    { html: inline([
-      [{label:"Подтвердить рассылку", route:"adminBroadcastSend"}],
-      [{label:"Назад", route:"adminBroadcast"}]
-    ]) }
+    { html: inline([[{ label: "Подтвердить рассылку", route: "adminBroadcastSend" }], [{ label: "Назад", route: "adminBroadcast" }]]) }
   ];
 }
 
 function screenAdminSettings() {
+  const themeName = state.theme === "milk" ? "Milk & graphite" : state.theme === "editorial" ? "Editorial ivory" : "Noir";
   return [
-    { html: textBubble(`<div class="kicker">Оформление</div><div class="display">Ваш<br>характер.</div><div class="receipt">
-      <div class="receipt-line"><span>Студия</span><b>MAISON ÉLAN</b></div>
-      <div class="receipt-line"><span>Мастер</span><b>Алина Ковалёва</b></div>
-      <div class="receipt-line"><span>Баннер</span><b>hero.webp</b></div>
-      <div class="receipt-line"><span>Палитра</span><b>Milk &amp; graphite</b></div>
-    </div><div class="swatches" aria-label="Палитра"><i></i><i></i><i></i><i></i></div><div class="small-note">В реальном боте значения читаются из конфигурации мастера, а не из кода.</div>`) },
-    { html: inline([
-      [{label:"Сохранить оформление", route:"adminSettingsSave"}],
-      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
-    ]) }
+    { html: textBubble(`<div class="kicker">Оформление</div><div class="display">Ваш<br>характер.</div><div class="receipt"><div class="receipt-line"><span>Студия</span><b>MAISON ÉLAN</b></div><div class="receipt-line"><span>Мастер</span><b>Алина Ковалёва</b></div><div class="receipt-line"><span>Баннер</span><b>hero.webp</b></div><div class="receipt-line"><span>Палитра</span><b>${themeName}</b></div></div><div class="swatches" aria-label="Палитра"><i></i><i></i><i></i><i></i></div><div class="small-note">В реальном боте значения читаются из конфигурации мастера, а не из кода.</div>`) },
+    { html: inline([[{ label: "Сохранить оформление", route: "adminSettingsSave" }], [{ label: "Назад", route: "back" }, { label: "В кабинет", route: "adminHome" }]]) }
   ];
 }
 
@@ -810,9 +1015,11 @@ function screenParts() {
   if (state.screen === "confirm") return screenConfirm();
   if (state.screen === "success") return screenSuccess();
   if (state.screen === "my") return screenMy();
+  if (state.screen === "booking") return screenBookingDetail();
   if (state.screen === "cancelAsk") return screenCancelAsk();
   if (state.screen === "cancelled") return screenCancelled();
   if (state.screen === "portfolio") return screenPortfolio();
+  if (state.screen === "work") return screenWork();
   if (state.screen === "notifications") return screenNotifications();
   if (state.screen === "contacts") return screenContacts();
   if (state.screen === "help") return screenHelp();
@@ -820,71 +1027,75 @@ function screenParts() {
 }
 
 function render() {
-  phone.classList.toggle("concept-c", state.concept === "C");
+  phone.classList.remove("theme-milk", "theme-editorial", "theme-noir");
+  phone.classList.add("theme-" + state.theme);
   document.getElementById("headerStatus").textContent = state.mode === "admin" ? "online · кабинет мастера" : "online";
   document.getElementById("headerAvatar").textContent = state.mode === "admin" ? "A" : "M";
   modeToggle.textContent = state.mode === "admin" ? "Клиентский режим" : "Кабинет мастера";
-  conceptButtons.forEach(button => {
-    const active = button.dataset.concept === state.concept;
+  themeButtons.forEach(button => {
+    const active = button.dataset.theme === state.theme;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  const showReply = state.mode === "client" && state.concept !== "C" && ["home", "services", "my", "portfolio"].includes(state.screen);
+  homeButtons.forEach(button => {
+    const active = button.dataset.home === state.home;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const hideReply = state.screen === "home" && (state.home === "minimal" || state.home === "digital");
+  const showReply = state.mode === "client" && !hideReply && ["home", "services", "my", "portfolio", "work"].includes(state.screen);
   reply.classList.toggle("is-hidden", !showReply);
   chat.innerHTML = `<div class="date-divider">Сегодня</div>`;
   if (state.echo) chat.insertAdjacentHTML("beforeend", userBubble(state.echo));
-  const parts = screenParts();
-  parts.forEach(part => {
-    chat.insertAdjacentHTML("beforeend", part.html);
-    if (part.html.includes('<div class="inline">')) {
-      const inlineNode = chat.lastElementChild;
-      const inner = inlineNode.querySelector(".inline");
-      if (inner) {
-        const detached = inner;
-        inlineNode.removeChild(inner);
-        chat.appendChild(detached);
-      }
-    }
+  screenParts().forEach(part => {
+    if (part.html) chat.insertAdjacentHTML("beforeend", part.html);
+    if (part.inline) chat.insertAdjacentHTML("beforeend", part.inline);
   });
-  chat.scrollTop = chat.scrollHeight;
+  const topScreens = ["services", "portfolio", "my", "notifications", "adminHome"];
+  chat.scrollTop = topScreens.includes(state.screen) ? 0 : chat.scrollHeight;
 }
 
 function handle(route, data = {}) {
   if (route === "back") { back(); return; }
-  if (route === "home") {
-    history = [];
-    go("home", {}, {remember:false, echo:"/start"});
-    return;
-  }
+  if (route === "home") { history = []; go("home", {}, { remember: false, echo: "/start" }); return; }
   if (route === "services") { go("services"); return; }
-  if (route === "service") { go("service", {serviceId:data.id}); return; }
-  if (route === "dates") { go("dates", {reschedule:false}); return; }
-  if (route === "reschedule") { go("dates", {reschedule:true}); return; }
-  if (route === "date") { go("times", {date:data.date}); return; }
+  if (route === "servicesCat") { go("services", { servicesCat: data.cat }); return; }
+  if (route === "servicesView") { go("services", { servicesView: data.view }); return; }
+  if (route === "service") { go("service", { serviceId: data.id }); return; }
+  if (route === "dates") {
+    const patch = { reschedule: false, servicesCat: state.servicesCat };
+    if (data.id) patch.serviceId = data.id;
+    go("dates", patch);
+    return;
+  }
+  if (route === "date") { go("times", { date: data.date }); return; }
   if (route === "time") {
-    if (isBusy(data.time)) {
-      toast("Это время только что заняли. Выберите другое.");
-      return;
-    }
-    go("confirm", {time:data.time});
+    if (isBusy(data.time)) { toast("Это время только что заняли. Выберите другое."); return; }
+    go("confirm", { time: data.time });
     return;
   }
-  if (route === "confirm") {
-    go("success", {booking:"active"});
-    return;
-  }
+  if (route === "confirm") { commitBooking(); return; }
   if (route === "my") { go("my"); return; }
+  if (route === "myTab") { go("my", { myTab: data.tab }); return; }
+  if (route === "booking") { go("booking", { selectedBookingId: data.id }); return; }
   if (route === "cancelAsk") { go("cancelAsk"); return; }
-  if (route === "cancel") { go("cancelled", {booking:"cancelled"}); return; }
-  if (route === "keep") { back(); return; }
-  if (route === "portfolio") { go("portfolio", {portfolio:0, portfolioCat:"all"}); return; }
-  if (route === "portfolioCat") { go("portfolio", {portfolioCat:data.cat, portfolio:0}); return; }
-  if (route === "portfolioPrev" || route === "portfolioNext") {
-    const items = state.portfolioCat === "all" ? PORTFOLIO : PORTFOLIO.filter(p => p.cat === state.portfolioCat);
-    const delta = route === "portfolioNext" ? 1 : -1;
-    go("portfolio", {portfolio:(state.portfolio + delta + items.length) % items.length});
+  if (route === "cancel") {
+    const booking = selectedBooking();
+    if (!booking) { toast("Запись не найдена."); return; }
+    const bookings = state.bookings.map(b => b.id === booking.id ? { ...b, status: "cancelled" } : b);
+    go("cancelled", { bookings, myTab: "history" });
     return;
   }
+  if (route === "keep") { go("booking"); return; }
+  if (route === "reschedule") {
+    const booking = selectedBooking();
+    if (!booking) { toast("Запись не найдена."); return; }
+    go("dates", { reschedule: true, serviceId: booking.serviceId, date: booking.date, time: booking.time });
+    return;
+  }
+  if (route === "portfolio") { go("portfolio", { portfolioCat: "all" }); return; }
+  if (route === "portfolioCat") { go("portfolio", { portfolioCat: data.cat }); return; }
+  if (route === "work") { go("work", { workId: data.id }); return; }
   if (route === "contacts") { go("contacts"); return; }
   if (route === "help") { go("help"); return; }
   if (route === "notifications") { go("notifications"); return; }
@@ -892,7 +1103,7 @@ function handle(route, data = {}) {
   if (route === "write") { toast("Откроется личный чат с мастером."); return; }
   if (route === "route") { toast("Маршрут: Малый Козихинский пер., 7."); return; }
   if (route === "switchClient") {
-    state = {...INITIAL, concept:state.concept, mode:"client", screen:"home", echo:"/start"};
+    state = { ...freshState(), theme: state.theme, home: state.home, mode: "client", screen: "home", echo: "/start" };
     history = [];
     render();
     return;
@@ -901,7 +1112,7 @@ function handle(route, data = {}) {
   if (route === "adminBookings") { go("adminBookings"); return; }
   if (route === "adminServices") { go("adminServices"); return; }
   if (route === "adminServiceNew") { go("adminServiceNew"); return; }
-  if (route === "adminServiceSave") { toast("Услуга сохранена в демо-режиме."); go("adminServices", {}, {remember:false}); return; }
+  if (route === "adminServiceSave") { toast("Услуга сохранена в демо-режиме."); go("adminServices", {}, { remember: false }); return; }
   if (route === "adminServiceDelete") { toast("Удаление защищено: сначала проверяются активные записи."); return; }
   if (route === "adminPrices") { toast("Редактирование цен — в следующей итерации."); return; }
   if (route === "adminSchedule") { go("adminSchedule"); return; }
@@ -911,9 +1122,9 @@ function handle(route, data = {}) {
   if (route === "adminStats") { go("adminStats"); return; }
   if (route === "adminBroadcast") { go("adminBroadcast"); return; }
   if (route === "adminBroadcastConfirm") { go("adminBroadcastConfirm"); return; }
-  if (route === "adminBroadcastSend") { toast("Рассылка запущена: 248 получателей."); go("adminHome", {}, {remember:false}); return; }
+  if (route === "adminBroadcastSend") { toast("Рассылка запущена: 248 получателей."); go("adminHome", {}, { remember: false }); return; }
   if (route === "adminSettings") { go("adminSettings"); return; }
-  if (route === "adminSettingsSave") { toast("Оформление сохранено в демо-режиме."); go("adminHome", {}, {remember:false}); return; }
+  if (route === "adminSettingsSave") { toast("Оформление сохранено в демо-режиме."); go("adminHome", {}, { remember: false }); return; }
 }
 
 chat.addEventListener("click", event => {
@@ -925,42 +1136,44 @@ reply.addEventListener("click", event => {
   const button = event.target.closest("button[data-route]");
   if (!button) return;
   const label = button.textContent.trim();
-  if (button.dataset.route === "services") {
-    history = [];
-    go("services", {}, {remember:false, echo:label});
-  } else if (button.dataset.route === "my") {
-    history = [];
-    go("my", {}, {remember:false, echo:label});
-  } else if (button.dataset.route === "portfolio") {
-    history = [];
-    go("portfolio", {portfolio:0, portfolioCat:"all"}, {remember:false, echo:label});
-  }
+  const route = button.dataset.route;
+  history = [];
+  if (route === "services") go("services", {}, { remember: false, echo: label });
+  if (route === "my") go("my", {}, { remember: false, echo: label });
+  if (route === "portfolio") go("portfolio", { portfolioCat: "all" }, { remember: false, echo: label });
 });
-conceptButtons.forEach(button => {
+themeButtons.forEach(button => {
   button.addEventListener("click", () => {
-    state = {...INITIAL, concept:button.dataset.concept, screen:"home", echo:"/start"};
+    state.theme = button.dataset.theme;
     history = [];
-    render();
+    go("home", {}, { remember: false, echo: "/start" });
+  });
+});
+homeButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    state.home = button.dataset.home;
+    state.mode = "client";
+    history = [];
+    go("home", {}, { remember: false, echo: "/start" });
   });
 });
 modeToggle.addEventListener("click", () => {
+  history = [];
   if (state.mode === "admin") {
-    state = {...INITIAL, concept:state.concept, mode:"client", screen:"home", echo:"/start"};
-    history = [];
+    state = { ...freshState(), theme: state.theme, home: state.home, mode: "client", screen: "home", echo: "/start" };
   } else {
-    state = {...INITIAL, concept:state.concept, mode:"admin", screen:"adminHome", echo:"/admin"};
-    history = [];
+    state = { ...freshState(), theme: state.theme, home: state.home, mode: "admin", screen: "adminHome", echo: "/admin" };
   }
   render();
 });
 document.getElementById("reset").addEventListener("click", () => {
-  state = {...INITIAL, concept:state.concept};
+  state = { ...freshState(), theme: state.theme, home: state.home };
   history = [];
   render();
 });
 document.querySelector(".header-back").addEventListener("click", back);
-
 render();
+
 </script>
 </body>
 </html>

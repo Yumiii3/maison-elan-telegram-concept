@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171614">
+<title>MAISON ÉLAN — Telegram visual concept</title>
+<style>
+:root{
+  --stage:#171614;
+  --stage-soft:#24211d;
+  --paper:#f7f2ea;
+  --paper-deep:#eee5d8;
+  --bubble:#fffdf9;
+  --bubble-user:#e7ddcf;
+  --ink:#1e1c19;
+  --muted:#81786c;
+  --line:#e5dbcc;
+  --gold:#b28b55;
+  --gold-soft:#d8c09a;
+  --tg:#2b9fd3;
+  --ok:#5d7a5c;
+  --danger:#a75b4c;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --phone-w:390px;
+  --phone-h:844px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(800px 500px at 18% 12%,rgba(178,139,85,.12),transparent 65%),
+    radial-gradient(700px 500px at 84% 82%,rgba(120,102,82,.12),transparent 68%),
+    var(--stage);
+  color:#f5efe5;
+  font-family:var(--sans);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+button{font:inherit}
+button:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.shell{width:min(1060px,100%);display:flex;flex-direction:column;gap:22px}
+.review{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding:0 4px;
+}
+.review-copy{max-width:600px}
+.review-eyebrow{
+  margin:0 0 7px;color:var(--gold-soft);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;font-weight:650;
+}
+.review h1{
+  margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(24px,3vw,34px);
+  line-height:1.05;letter-spacing:-.02em;
+}
+.review p{margin:8px 0 0;color:#aca294;font-size:12px;line-height:1.55;max-width:520px}
+.review-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.segmented{display:flex;gap:2px;padding:3px;border:1px solid rgba(216,192,154,.24);border-radius:10px;background:rgba(255,255,255,.035)}
+.segmented button{
+  border:0;border-radius:7px;background:transparent;color:#b9afa0;cursor:pointer;
+  padding:7px 9px;font-size:10px;letter-spacing:.03em;transition:background .2s,color .2s;
+}
+.segmented button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.segmented button.active{background:var(--gold-soft);color:#211d18}
+.ghost{
+  border:1px solid rgba(216,192,154,.24);background:transparent;color:#d8cbb9;
+  border-radius:9px;padding:8px 11px;font-size:10px;cursor:pointer;
+}
+.ghost:hover{background:rgba(255,255,255,.06);color:#fff}
+.review-note{margin:0;color:#887f72;font-size:10px;line-height:1.45;max-width:650px}
+.stage{display:flex;justify-content:center;align-items:center;min-height:0}
+.phone{
+  position:relative;width:var(--phone-w);height:var(--phone-h);max-height:calc(100dvh - 210px);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);border:7px solid #0b0b0a;border-radius:42px;
+  box-shadow:0 30px 90px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.06);
+}
+.notch{
+  position:absolute;top:7px;left:50%;transform:translateX(-50%);z-index:8;
+  width:105px;height:22px;border-radius:14px;background:#0b0b0a;
+}
+.statusbar{
+  height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;font-size:10px;font-weight:650;color:#1e1c19;background:#fffdf9;z-index:7;
+}
+.status-icons{display:flex;align-items:center;gap:5px}
+.signal{display:flex;align-items:flex-end;gap:2px;height:10px}
+.signal i{width:2px;background:#1e1c19;border-radius:1px}
+.signal i:nth-child(1){height:4px}.signal i:nth-child(2){height:6px}.signal i:nth-child(3){height:8px}.signal i:nth-child(4){height:10px}
+.battery{width:17px;height:8px;border:1px solid #1e1c19;border-radius:2px;position:relative}
+.battery:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:#1e1c19;border-radius:0 1px 1px 0}
+.battery i{display:block;width:74%;height:100%;background:#1e1c19;border-radius:1px}
+.tg-header{
+  flex:0 0 60px;display:flex;align-items:center;gap:10px;padding:0 12px;
+  background:rgba(255,253,249,.96);border-bottom:1px solid rgba(229,219,204,.8);z-index:6;
+  color:var(--ink);
+}
+.header-back{
+  width:28px;height:32px;border:0;background:transparent;color:var(--tg);font-size:30px;
+  line-height:1;padding:0;cursor:pointer;font-family:var(--sans);
+}
+.avatar{
+  width:35px;height:35px;border-radius:50%;display:grid;place-items:center;
+  background:#1f1c18;color:var(--gold-soft);font-family:var(--serif);font-size:18px;
+  border:1px solid rgba(178,139,85,.38);flex:0 0 35px;
+}
+.header-copy{min-width:0;flex:1}
+.header-name{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bot-tag{font-size:8px;font-weight:700;color:#6f665a;background:#eee6da;border-radius:4px;padding:2px 4px;letter-spacing:.04em}
+.header-status{font-size:10px;color:#8b8174;margin-top:2px}
+.header-menu{border:0;background:transparent;color:#2e2a25;font-size:20px;padding:0 4px;cursor:default}
+.chat{
+  position:relative;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;
+  padding:12px 12px 10px;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(255,255,255,.6),transparent 38%),
+    linear-gradient(145deg,rgba(238,229,216,.38),transparent 55%),
+    var(--paper);
+}
+.chat::-webkit-scrollbar{display:none}
+.date-divider{
+  margin:2px auto 13px;width:max-content;padding:4px 10px;border-radius:9px;
+  background:rgba(255,253,249,.65);color:#8a8175;font-size:9px;letter-spacing:.04em;
+}
+.msg{display:flex;width:100%;margin:0 0 7px;animation:rise .24s ease both}
+.msg.bot{justify-content:flex-start}.msg.user{justify-content:flex-end}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.bubble{
+  max-width:86%;border-radius:15px 15px 15px 4px;background:var(--bubble);
+  box-shadow:0 1px 1px rgba(50,39,25,.08);overflow:hidden;
+}
+.msg.user .bubble{max-width:82%;border-radius:15px 15px 4px 15px;background:var(--bubble-user)}
+.caption{padding:12px 14px 12px}
+.kicker{
+  color:var(--gold);font-size:8px;font-weight:750;letter-spacing:.16em;
+  text-transform:uppercase;line-height:1.4;margin-bottom:7px;
+}
+.display{
+  font-family:var(--serif);font-size:25px;font-weight:500;line-height:1.02;
+  letter-spacing:-.025em;color:var(--ink);margin:0 0 9px;
+}
+.body{font-size:12.5px;line-height:1.55;color:#3d3832;white-space:pre-line}
+.meta{
+  margin-top:10px;padding-top:9px;border-top:1px solid rgba(229,219,204,.9);
+  font-size:10.5px;line-height:1.55;color:#83796d;letter-spacing:.01em;
+}
+.photo-bubble{width:86%;max-width:86%;padding:0}
+.photo-bubble img{display:block;width:100%;height:285px;object-fit:cover;background:#ddd2c2}
+.photo-bubble.wide img{height:190px}
+.photo-bubble .caption{padding:11px 13px 12px}
+.dark-card{background:#1b1916;color:#f6efe4}
+.dark-card .display{color:#fffaf2}
+.dark-card .body{color:#d8cdbd}
+.dark-card .meta{color:#b5a995;border-color:rgba(216,192,154,.25)}
+.dark-card img{filter:brightness(.68) contrast(1.08) saturate(.72)}
+.inline{
+  align-self:flex-start;width:84%;max-width:84%;margin:-1px 0 10px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  overflow:hidden;border:1px solid rgba(229,219,204,.7);border-radius:11px;
+  background:rgba(229,219,204,.9);box-shadow:0 1px 1px rgba(50,39,25,.05);
+}
+.inline button{
+  border:0;background:rgba(255,253,249,.96);color:var(--tg);cursor:pointer;
+  min-height:36px;padding:9px 7px;font-size:11px;line-height:1.25;text-align:center;
+  transition:background .15s;
+}
+.inline button:hover{background:#f2ece3}
+.inline button.full{grid-column:1/-1}
+.inline button.counter{color:#7f7568;font-size:10px;cursor:default}
+.inline button.danger{color:var(--danger)}
+.inline button.quiet{color:#7e7467;font-size:10px}
+.reply{
+  flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  padding:7px 8px 8px;background:#e4e0d9;border-top:1px solid #d5cec3;z-index:5;
+}
+.reply.is-hidden{display:none}
+.reply button{
+  border:0;border-radius:8px;background:#fffefa;color:#2d2a26;min-height:35px;
+  padding:7px;font-size:11px;box-shadow:0 1px 0 rgba(0,0,0,.12);cursor:pointer;
+}
+.reply button:hover{background:#faf7f1}
+.composer{
+  flex:0 0 49px;display:flex;align-items:center;gap:8px;padding:0 10px;
+  background:#fffdf9;border-top:1px solid #e7dfd3;z-index:5;
+}
+.composer-icon{width:20px;height:20px;border:0;background:transparent;color:#6f675c;display:grid;place-items:center;padding:0}
+.composer-field{
+  flex:1;height:32px;border:1px solid #e1d8cb;border-radius:17px;background:#f7f3ec;
+  color:#9b9184;font-size:11px;display:flex;align-items:center;padding:0 12px;
+}
+.composer-mic{width:25px;height:25px;border:0;border-radius:50%;background:#e9e1d5;color:#5e564b;display:grid;place-items:center;padding:0}
+.toast{
+  position:absolute;left:14px;right:14px;top:77px;z-index:20;padding:10px 12px;
+  border-radius:11px;background:rgba(28,26,23,.93);color:#fff8ed;font-size:11px;line-height:1.35;
+  opacity:0;transform:translateY(-5px);pointer-events:none;transition:opacity .2s,transform .2s;
+  box-shadow:0 8px 28px rgba(0,0,0,.2);
+}
+.toast.show{opacity:1;transform:none}
+.status-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:5px;
+  font-size:8px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;
+}
+.status-badge.ok{background:#e4ede1;color:#526c51}
+.status-badge.off{background:#f1e0db;color:#975346}
+.receipt{display:grid;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(229,219,204,.9)}
+.receipt-line{display:flex;justify-content:space-between;gap:16px;font-size:11px;color:#786e62}
+.receipt-line b{color:#2e2a25;font-weight:600;text-align:right}
+.small-note{font-size:10px;line-height:1.5;color:#8d8275;margin-top:9px}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:11px}
+.metric{padding:8px 7px;border:1px solid rgba(229,219,204,.9);border-radius:8px;background:#fbf7f0}
+.metric strong{display:block;font-family:var(--serif);font-size:19px;font-weight:500;color:#28231e}
+.metric span{display:block;font-size:8px;color:#8b8174;margin-top:2px}
+.admin-row{display:grid;grid-template-columns:42px 1fr auto;gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid rgba(229,219,204,.7);font-size:11px}
+.admin-row:last-child{border-bottom:0}
+.admin-row .time{color:#9b8d7b;font-variant-numeric:tabular-nums}
+.admin-row b{display:block;font-weight:600;color:#2e2a25}
+.admin-row small{display:block;color:#8b8174;font-size:9.5px;margin-top:2px}
+.admin-row .price{color:#6b5a43;font-size:10px;white-space:nowrap}
+.admin-list{display:grid;gap:0}
+.admin-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(229,219,204,.7);font-size:11px}
+.admin-line:last-child{border-bottom:0}
+.admin-line span{color:#81766a}
+.admin-line b{font-weight:600;color:#2d2924}
+.swatches{display:flex;gap:6px;margin-top:9px}
+.swatches i{width:21px;height:21px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(60,50,40,.12)}
+.swatches i:nth-child(1){background:#f7f2ea}.swatches i:nth-child(2){background:#b28b55}.swatches i:nth-child(3){background:#2a2723}.swatches i:nth-child(4){background:#d9b8a7}
+@media (max-width:760px){
+  body{padding:0;background:var(--paper);display:flex;flex-direction:column;height:100dvh;overflow:hidden;align-items:stretch;justify-content:flex-start}
+  .shell{width:100%;height:100%;display:flex;flex-direction:column;gap:0}
+  .review{position:relative;background:#171614;padding:11px 12px 10px;align-items:flex-start;flex-direction:column;gap:9px;flex:0 0 auto}
+  .review-copy{max-width:none}.review h1{font-size:20px}.review p{display:none}
+  .review-controls{justify-content:flex-start}.review-note{display:none}
+  .stage{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center}
+  .phone{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}
+  .notch{display:none}
+  .statusbar{height:28px;flex-basis:28px;padding:0 16px}
+  .tg-header{flex-basis:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="review">
+    <div class="review-copy">
+      <p class="review-eyebrow">Visual direction · Telegram booking bot</p>
+      <h1>MAISON ÉLAN <span style="color:#b28b55;font-size:.48em;letter-spacing:.08em;white-space:nowrap">/ quiet luxury</span></h1>
+      <p>Три варианта первого экрана и полный клиентский сценарий. Прототип имитирует Telegram: шрифт, фон чата и цвет кнопок в реальном боте задаёт клиент.</p>
+    </div>
+    <div class="review-controls">
+      <div class="segmented" aria-label="Вариант главного экрана">
+        <button type="button" data-concept="A" class="active">01 Milk</button>
+        <button type="button" data-concept="B">02 Editorial</button>
+        <button type="button" data-concept="C">03 Noir</button>
+      </div>
+      <button type="button" class="ghost" id="modeToggle">Кабинет мастера</button>
+      <button type="button" class="ghost" id="reset">Сбросить</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="phone" id="phone">
+      <div class="notch" aria-hidden="true"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="status-icons">
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span aria-hidden="true" style="font-size:10px">◒</span>
+          <span class="battery" aria-hidden="true"><i></i></span>
+        </span>
+      </div>
+      <div class="tg-header">
+        <button type="button" class="header-back" data-route="back" aria-label="Назад">‹</button>
+        <div class="avatar" id="headerAvatar">M</div>
+        <div class="header-copy">
+          <div class="header-name"><span id="headerName">MAISON ÉLAN</span><span class="bot-tag">bot</span></div>
+          <div class="header-status" id="headerStatus">online</div>
+        </div>
+        <button type="button" class="header-menu" aria-label="Меню">⋮</button>
+      </div>
+      <div class="chat" id="chat" role="log" aria-live="polite"></div>
+      <div class="reply" id="replyKeyboard" aria-label="Постоянная клавиатура">
+        <button type="button" data-route="services">Записаться</button>
+        <button type="button" data-route="my">Мои записи</button>
+        <button type="button" data-route="services">Услуги</button>
+        <button type="button" data-route="portfolio">Портфолио</button>
+      </div>
+      <div class="composer">
+        <button type="button" class="composer-icon" aria-label="Прикрепить">＋</button>
+        <div class="composer-field">Сообщение</div>
+        <button type="button" class="composer-mic" aria-label="Голосовое сообщение">◉</button>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const SERVICE = {
+  manicure: {
+    id: "manicure",
+    n: "01",
+    title: "Маникюр с покрытием",
+    category: "Nail ritual",
+    price: "4 500 ₽",
+    duration: "1 ч 30 мин",
+    image: "assets/manicure.webp",
+    alt: "Маникюр в нюдовых оттенках",
+    short: "Аппаратная обработка, укрепление и глянцевое покрытие в спокойной нюдовой гамме.",
+    includes: "Снятие · укрепление · уход за кутикулой"
+  },
+  pedicure: {
+    id: "pedicure",
+    n: "02",
+    title: "Педикюр",
+    category: "Foot ritual",
+    price: "5 200 ₽",
+    duration: "1 ч 45 мин",
+    image: "assets/pedicure.webp",
+    alt: "Педикюр в светлых тонах",
+    short: "Деликатная обработка стоп и ногтей, тёплый уход и мягкий массаж.",
+    includes: "Обработка · покрытие · массаж"
+  },
+  extensions: {
+    id: "extensions",
+    n: "03",
+    title: "Наращивание ногтей",
+    category: "Sculpt",
+    price: "6 800 ₽",
+    duration: "2 ч",
+    image: "assets/extensions.webp",
+    alt: "Скульптурное наращивание ногтей",
+    short: "Скульптурное моделирование формы, укрепление и деликатный хром-финиш.",
+    includes: "Форма · моделирование · дизайн"
+  },
+  brows: {
+    id: "brows",
+    n: "04",
+    title: "Оформление бровей",
+    category: "Brow architecture",
+    price: "3 400 ₽",
+    duration: "45 мин",
+    image: "assets/brows.webp",
+    alt: "Архитектура бровей",
+    short: "Архитектура формы, окрашивание и укладка с акцентом на естественность.",
+    includes: "Форма · окрашивание · укладка"
+  }
+};
+
+const DATES = [
+  { key: "2026-12-05", label: "сб, 5 дек", day: "5 декабря", short: "5 дек" },
+  { key: "2026-12-06", label: "вс, 6 дек", day: "6 декабря", short: "6 дек" },
+  { key: "2026-12-07", label: "пн, 7 дек", day: "7 декабря", short: "7 дек" },
+  { key: "2026-12-08", label: "вт, 8 дек", day: "8 декабря", short: "8 дек" },
+  { key: "2026-12-09", label: "ср, 9 дек", day: "9 декабря", short: "9 дек" }
+];
+const TIMES = ["10:00", "11:30", "13:00", "14:30", "16:00", "18:30"];
+const BUSY = {"2026-12-05": ["13:00"], "2026-12-06": ["10:00"], "2026-12-08": ["13:00"]};
+const NO_SLOTS = "2026-12-07";
+const PORTFOLIO = [
+  { title: "Nude gloss", cat: "Маникюр", image: "assets/manicure.webp", alt: "Нюдовый маникюр", text: "Прозрачный нюд с сатиновым финишем и тонким золотым акцентом." },
+  { title: "Chrome sculpt", cat: "Наращивание", image: "assets/extensions.webp", alt: "Хром на ногтях", text: "Скульптурная форма, жидкий хром и графитовая подложка." },
+  { title: "Brow architecture", cat: "Брови", image: "assets/brows.webp", alt: "Оформление бровей", text: "Мягкая архитектура формы и натуральное окрашивание." },
+  { title: "Spa pedicure", cat: "Педикюр", image: "assets/pedicure.webp", alt: "Спа-педикюр", text: "Тишина, тёплый уход и деликатная работа с формой." },
+  { title: "Studio mood", cat: "Атмосфера", image: "assets/hero.webp", alt: "Атмосфера студии", text: "Свет, камень и шёлк — пространство, в котором хочется остаться." }
+];
+
+const INITIAL = {
+  concept: "A", mode: "client", screen: "home",
+  serviceId: "manicure", date: "2026-12-05", time: "11:30",
+  booking: "active", reschedule: false, portfolio: 0, portfolioCat: "all",
+  echo: "/start"
+};
+
+let state = {...INITIAL};
+let history = [];
+let toastTimer = null;
+
+const chat = document.getElementById("chat");
+const reply = document.getElementById("replyKeyboard");
+const toastEl = document.getElementById("toast");
+const phone = document.getElementById("phone");
+const modeToggle = document.getElementById("modeToggle");
+const conceptButtons = [...document.querySelectorAll("[data-concept]")];
+
+function snap(){ return JSON.parse(JSON.stringify(state)); }
+function service(){ return SERVICE[state.serviceId] || SERVICE.manicure; }
+function dateMeta(key=state.date){ return DATES.find(d => d.key === key) || DATES[0]; }
+function isBusy(time, key=state.date){ return (BUSY[key] || []).includes(time); }
+function money(value){ return value; }
+
+function go(screen, patch = {}, options = {}) {
+  hideToast();
+  if (options.remember !== false) history.push(snap());
+  state = {...state, ...patch, screen, echo: options.echo || null};
+  render();
+}
+function back() {
+  hideToast();
+  if (!history.length) {
+    go(state.mode === "admin" ? "adminHome" : "home", {}, {remember:false});
+    return;
+  }
+  state = history.pop();
+  state.echo = null;
+  render();
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  toastEl.classList.remove("show");
+}
+function toast(message) {
+  clearTimeout(toastTimer);
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+function textBubble(html, extra = "") {
+  return `<div class="msg bot"><div class="bubble ${extra}"><div class="caption">${html}</div></div></div>`;
+}
+function photoBubble(src, alt, html, extra = "") {
+  return `<div class="msg bot"><div class="bubble photo-bubble ${extra}"><img src="${src}" alt="${alt}"><div class="caption">${html}</div></div></div>`;
+}
+function userBubble(text) {
+  return `<div class="msg user"><div class="bubble"><div class="caption"><div class="body">${text}</div></div></div></div>`;
+}
+function inline(rows) {
+  const items = rows.flatMap(row => row.map(btn => {
+    const attrs = Object.entries(btn.data || {}).map(([key, value]) => ` data-${key}="${value}"`).join("");
+    const cls = [row.length === 1 ? "full" : "", btn.cls || ""].filter(Boolean).join(" ");
+    return `<button type="button" class="${cls}" data-route="${btn.route}"${attrs}>${btn.label}</button>`;
+  })).join("");
+  return `<div class="inline">${items}</div>`;
+}
+function statusBadge(status) {
+  return status === "cancelled"
+    ? `<span class="status-badge off">Отменена</span>`
+    : `<span class="status-badge ok">Подтверждена</span>`;
+}
+function serviceSummary(s, withIncludes = false) {
+  return `<div class="receipt">
+    <div class="receipt-line"><span>Услуга</span><b>${s.title}</b></div>
+    <div class="receipt-line"><span>Дата</span><b>${dateMeta().day}</b></div>
+    <div class="receipt-line"><span>Время</span><b>${state.time}</b></div>
+    <div class="receipt-line"><span>Стоимость</span><b>${s.price}</b></div>
+    <div class="receipt-line"><span>Длительность</span><b>${s.duration}</b></div>
+  </div>${withIncludes ? `<div class="small-note">${s.includes}</div>` : ""}`;
+}
+
+function screenHome() {
+  const s = service();
+  if (state.concept === "B") {
+    return [
+      { html: textBubble(`<div class="kicker">Частное ателье красоты</div><div class="display">Алина<br>Ковалёва</div><div class="body">Неспешный ритуал ухода на Патриарших. Маникюр, педикюр и брови — без спешки, в тишине и с вниманием к деталям.</div><div class="meta">Москва · Малый Козихинский пер., 7<br>ежедневно 10:00–21:00</div>`) },
+      { html: photoBubble("assets/hero.webp", "Атмосфера студии MAISON ÉLAN", `<div class="kicker">Пространство</div><div class="display">Тихий люкс<br>в деталях.</div><div class="body">Свет, камень, шёлк и стерильность. Здесь не бывает очереди — только ваше время.</div>`, "wide") },
+      { html: inline([
+        [{label:"Записаться", route:"services"}],
+        [{label:"Услуги", route:"services"}, {label:"Портфолио", route:"portfolio"}],
+        [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
+        [{label:"Помощь", route:"help"}]
+      ]) }
+    ];
+  }
+  if (state.concept === "C") {
+    return [
+      { html: photoBubble("assets/hero.webp", "Тёмный баннер студии", `<div class="kicker">MAISON ÉLAN · private studio</div><div class="display">Тишина.<br>Точность.<br>Красота.</div><div class="body">Закрытое ателье для тех, кто ценит редкие вещи и точное время.</div><div class="meta">Москва · Патриаршие<br>по предварительной записи</div>`, "dark-card") },
+      { html: inline([
+        [{label:"Записаться", route:"services"}],
+        [{label:"Услуги", route:"services"}],
+        [{label:"Портфолио", route:"portfolio"}],
+        [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
+        [{label:"Помощь", route:"help"}]
+      ]) }
+    ];
+  }
+  return [
+    { html: photoBubble("assets/hero.webp", "Атмосфера ателье MAISON ÉLAN", `<div class="kicker">MAISON ÉLAN · private beauty atelier</div><div class="display">Красота,<br>в которой<br>узнают вас.</div><div class="body">Маникюр, педикюр и архитектура бровей у Алины Ковалёвой. Спокойный люкс, стерильность и время только для вас.</div><div class="meta">Москва · Патриаршие<br>ежедневно 10:00–21:00</div>`) },
+    { html: inline([
+      [{label:"Записаться", route:"services"}],
+      [{label:"Услуги", route:"services"}, {label:"Портфолио", route:"portfolio"}],
+      [{label:"Мои записи", route:"my"}, {label:"Контакты", route:"contacts"}],
+      [{label:"Помощь", route:"help"}]
+    ]) }
+  ];
+}
+
+function screenServices() {
+  const rows = Object.values(SERVICE).map(s => [{label:`${s.title} · ${s.price}`, route:"service", data:{id:s.id}}]);
+  rows.push([{label:"Портфолио", route:"portfolio"}, {label:"В меню", route:"home"}]);
+  return [
+    { html: textBubble(`<div class="kicker">Коллекция</div><div class="display">Ритуалы<br>для вас.</div><div class="body">Четыре формата — от спокойного нюда до скульптурного акцента. Выберите услугу, чтобы открыть детали и свободное время.</div><div class="meta">Стоимость указана без доплат за сложный дизайн.</div>`) },
+    { html: inline(rows) }
+  ];
+}
+
+function screenService() {
+  const s = service();
+  return [
+    { html: photoBubble(s.image, s.alt, `<div class="kicker">${s.n} / ${s.category}</div><div class="display">${s.title}</div><div class="body">${s.short}</div><div class="receipt"><div class="receipt-line"><span>Стоимость</span><b>${s.price}</b></div><div class="receipt-line"><span>Время</span><b>${s.duration}</b></div></div><div class="small-note">${s.includes}</div>`) },
+    { html: inline([
+      [{label:"Выбрать услугу", route:"dates"}],
+      [{label:"Другая услуга", route:"services"}, {label:"Назад", route:"back"}],
+      [{label:"В меню", route:"home"}]
+    ]) }
+  ];
+}
+
+function screenDates() {
+  const rows = [];
+  for (let i = 0; i < DATES.length; i += 2) {
+    rows.push(DATES.slice(i, i + 2).map(d => ({label:d.label, route:"date", data:{date:d.key}})));
+  }
+  rows.push([{label:"Назад", route:"back"}, {label:"В меню", route:"home"}]);
+  return [
+    { html: textBubble(`<div class="kicker">${state.reschedule ? "Перенос визита" : "Шаг 1 из 3"}</div><div class="display">${state.reschedule ? "Выберите<br>новую дату." : "Когда вам<br>удобно?"}</div><div class="body">${service().title} · ${service().duration}</div><div class="small-note">Свободные окна обновляются после каждого подтверждения.</div>`) },
+    { html: inline(rows) }
+  ];
+}
+
+function screenTimes() {
+  const meta = dateMeta();
+  const noSlots = state.date === NO_SLOTS;
+  const rows = [];
+  if (!noSlots) {
+    const free = TIMES.filter(t => !isBusy(t));
+    for (let i = 0; i < TIMES.length; i += 2) {
+      rows.push(TIMES.slice(i, i + 2).map(t => ({label:t, route:"time", data:{time:t}, cls:isBusy(t) ? "quiet" : ""})));
+    }
+  }
+  rows.push([{label:"Другая дата", route:"dates"}, {label:"Назад", route:"back"}]);
+  const body = noSlots
+    ? `<div class="kicker">${meta.label} · ${service().title}</div><div class="display">Свободных<br>окон нет.</div><div class="body">На этот день всё занято. Выберите другую дату — я покажу ближайшие окна.</div>`
+    : `<div class="kicker">${meta.label} · ${service().title}</div><div class="display">Выберите<br>время.</div><div class="body">Продолжительность визита — ${service().duration}. Все окна указаны по московскому времени.</div><div class="small-note">Если слот только что заняли, бот предложит другое время.</div>`;
+  return [
+    { html: textBubble(body) },
+    { html: inline(rows) }
+  ];
+}
+
+function screenConfirm() {
+  return [
+    { html: textBubble(`<div class="kicker">Шаг 3 из 3</div><div class="display">Проверьте<br>детали.</div>${serviceSummary(service())}<div class="small-note">Отменить запись можно в разделе «Мои записи».</div>`) },
+    { html: inline([
+      [{label:state.reschedule ? "Подтвердить перенос" : "Подтвердить запись", route:"confirm"}],
+      [{label:"Изменить время", route:"times"}, {label:"Назад", route:"back"}],
+      [{label:"В меню", route:"home"}]
+    ]) }
+  ];
+}
+
+function screenSuccess() {
+  const s = service();
+  const moved = state.reschedule;
+  return [
+    { html: textBubble(`<div class="kicker">${moved ? "Визит перенесён" : "Готово"}</div><div class="display">${moved ? "Новое время<br>закреплено." : "Вы записаны."}</div><div class="body">${s.title}</div>${serviceSummary(s, true)}<div class="small-note">Напомню за 24 часа и за 3 часа. Если планы изменятся — запись можно перенести или отменить.</div>`) },
+    { html: inline([
+      [{label:"Добавить в календарь", route:"calendar"}],
+      [{label:"Мои записи", route:"my"}, {label:"В меню", route:"home"}],
+      [{label:"Примеры напоминаний", route:"notifications"}]
+    ]) }
+  ];
+}
+
+function screenMy() {
+  const s = service();
+  const cancelled = state.booking === "cancelled";
+  const top = `<div class="kicker">Мои записи</div><div style="margin-bottom:8px">${statusBadge(state.booking)}</div><div class="display">${cancelled ? "Запись<br>отменена." : "Ваш<br>визит."}</div>`;
+  if (cancelled) {
+    return [
+      { html: textBubble(`${top}<div class="body">${s.title}</div><div class="small-note">Если захотите вернуться — выберите новый слот. Свободные окна могли измениться.</div>`) },
+      { html: inline([[{label:"Записаться снова", route:"services"}], [{label:"В меню", route:"home"}]]) }
+    ];
+  }
+  return [
+    { html: textBubble(`${top}<div class="body">${s.title}</div>${serviceSummary(s)}<div class="small-note">Мастер: Алина Ковалёва<br>Малый Козихинский пер., 7</div>`) },
+    { html: inline([
+      [{label:"Перенести", route:"reschedule"}, {label:"Отменить", route:"cancelAsk", cls:"danger"}],
+      [{label:"Примеры напоминаний", route:"notifications"}],
+      [{label:"В меню", route:"home"}]
+    ]) }
+  ];
+}
+
+function screenCancelAsk() {
+  return [
+    { html: textBubble(`<div class="kicker">Отмена</div><div class="display">Отменить<br>запись?</div><div class="body">${service().title}<br>${dateMeta().day} · ${state.time}</div><div class="small-note">Слот снова станет доступен другим клиентам. Это действие нельзя отменить.</div>`) },
+    { html: inline([
+      [{label:"Да, отменить", route:"cancel", cls:"danger"}],
+      [{label:"Оставить запись", route:"keep"}]
+    ]) }
+  ];
+}
+
+function screenCancelled() {
+  return [
+    { html: textBubble(`<div class="kicker">Отмена</div><div class="display">Запись<br>отменена.</div><div class="body">${service().title}<br>${dateMeta().day} · ${state.time}</div><div class="small-note">Если захотите вернуться — выберите новый слот.</div>`) },
+    { html: inline([
+      [{label:"Записаться снова", route:"services"}],
+      [{label:"В меню", route:"home"}]
+    ]) }
+  ];
+}
+
+function screenPortfolio() {
+  const cats = ["all", "Маникюр", "Педикюр", "Брови", "Наращивание"];
+  const items = state.portfolioCat === "all" ? PORTFOLIO : PORTFOLIO.filter(p => p.cat === state.portfolioCat);
+  const item = items[state.portfolio % items.length];
+  const index = (state.portfolio % items.length) + 1;
+  const catRows = [];
+  for (let i = 0; i < cats.length; i += 2) {
+    catRows.push(cats.slice(i, i + 2).map(c => ({label:c === "all" ? "Все работы" : c, route:"portfolioCat", data:{cat:c}, cls:c === state.portfolioCat ? "counter" : ""})));
+  }
+  catRows.push([{label:"←", route:"portfolioPrev"}, {label:"→", route:"portfolioNext"}]);
+  catRows.push([{label:"В меню", route:"home"}]);
+  return [
+    { html: photoBubble(item.image, item.alt, `<div class="kicker">${item.cat} · ${String(index).padStart(2,"0")} / ${String(items.length).padStart(2,"0")}</div><div class="display">${item.title}</div><div class="body">${item.text}</div>`) },
+    { html: inline(catRows) }
+  ];
+}
+
+function screenNotifications() {
+  return [
+    { html: textBubble(`<div class="kicker">Как это выглядит</div><div class="display">Напоминания<br>без шума.</div><div class="body">Четыре примера уведомлений. В реальном боте они приходят в личный чат и не дублируются.</div>`) },
+    { html: textBubble(`<div class="kicker">За 24 часа</div><div class="body">Завтра в 11:30 — «Маникюр с покрытием». Ждём вас в MAISON ÉLAN. Если планы изменились, запись можно перенести.</div>`) },
+    { html: textBubble(`<div class="kicker">За 3 часа</div><div class="body">Сегодня в 11:30. Адрес: Малый Козихинский пер., 7. Пожалуйста, приходите за 5 минут — начнём без спешки.</div>`) },
+    { html: textBubble(`<div class="kicker">Перенос</div><div class="body">Новое время закреплено: 6 декабря, 14:30. Напоминания обновлены.</div>`) },
+    { html: textBubble(`<div class="kicker">Отмена</div><div class="body">Запись на 5 декабря, 11:30 отменена. Если захотите вернуться — выберите новый слот в меню.</div>`) },
+    { html: inline([[{label:"Мои записи", route:"my"}], [{label:"В меню", route:"home"}]]) }
+  ];
+}
+
+function screenContacts() {
+  return [
+    { html: textBubble(`<div class="kicker">Контакты</div><div class="display">MAISON<br>ÉLAN.</div><div class="body">Москва, Малый Козихинский переулок, 7<br>Патриаршие пруды</div><div class="meta">ежедневно 10:00–21:00<br>Telegram: @maison_elan</div><div class="small-note">Пожалуйста, приходите за 5 минут до визита.</div>`) },
+    { html: inline([
+      [{label:"Написать мастеру", route:"write"}],
+      [{label:"Маршрут", route:"route"}, {label:"В меню", route:"home"}]
+    ]) }
+  ];
+}
+
+function screenHelp() {
+  return [
+    { html: textBubble(`<div class="kicker">Помощь</div><div class="display">Всё<br>просто.</div><div class="body">Записаться — выбрать услугу, дату и время.<br>Мои записи — перенести или отменить визит.<br>Портфолио — посмотреть работы мастера.</div><div class="meta">Если вопрос не про запись, напишите мастеру — отвечу лично.</div>`) },
+    { html: inline([
+      [{label:"Записаться", route:"services"}],
+      [{label:"Написать мастеру", route:"write"}, {label:"В меню", route:"home"}]
+    ]) }
+  ];
+}
+
+function screenAdminHome() {
+  return [
+    { html: textBubble(`<div class="kicker">Кабинет мастера · сегодня</div><div class="display">Добрый вечер,<br>Алина.</div><div class="body">Сегодня 4 записи. Ближайшая — 11:30, «Маникюр с покрытием».</div><div class="admin-grid"><div class="metric"><strong>4</strong><span>записи</span></div><div class="metric"><strong>18 400 ₽</strong><span>выручка</span></div><div class="metric"><strong>1</strong><span>свободное окно</span></div></div>`) },
+    { html: inline([
+      [{label:"Записи", route:"adminBookings"}, {label:"Расписание", route:"adminSchedule"}],
+      [{label:"Услуги", route:"adminServices"}, {label:"Клиенты", route:"adminClients"}],
+      [{label:"Статистика", route:"adminStats"}, {label:"Рассылка", route:"adminBroadcast"}],
+      [{label:"Оформление", route:"adminSettings"}],
+      [{label:"Клиентский режим", route:"switchClient", cls:"quiet"}]
+    ]) }
+  ];
+}
+
+function screenAdminBookings() {
+  return [
+    { html: textBubble(`<div class="kicker">Сегодня · 4 декабря</div><div class="display">4 записи</div><div class="admin-list">
+      <div class="admin-row"><span class="time">11:30</span><span><b>Анна М.</b><small>Маникюр с покрытием</small></span><span class="price">4 500 ₽</span></div>
+      <div class="admin-row"><span class="time">14:30</span><span><b>Мария К.</b><small>Наращивание ногтей</small></span><span class="price">6 800 ₽</span></div>
+      <div class="admin-row"><span class="time">16:00</span><span><b>Софья Л.</b><small>Оформление бровей</small></span><span class="price">3 400 ₽</span></div>
+      <div class="admin-row"><span class="time">18:30</span><span><b>Ева Р.</b><small>Педикюр</small></span><span class="price">5 200 ₽</span></div>
+    </div><div class="small-note">Итого за день: 19 900 ₽ · 4 клиента</div>`) },
+    { html: inline([
+      [{label:"Все записи", route:"adminBookings"}],
+      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
+    ]) }
+  ];
+}
+
+function screenAdminServices() {
+  return [
+    { html: textBubble(`<div class="kicker">Управление услугами</div><div class="display">Коллекция</div><div class="admin-list">
+      <div class="admin-line"><span>01 · Маникюр с покрытием</span><b>4 500 ₽</b></div>
+      <div class="admin-line"><span>02 · Педикюр</span><b>5 200 ₽</b></div>
+      <div class="admin-line"><span>03 · Наращивание ногтей</span><b>6 800 ₽</b></div>
+      <div class="admin-line"><span>04 · Оформление бровей</span><b>3 400 ₽</b></div>
+    </div><div class="small-note">Фото услуги и описание меняются без правок логики записи.</div>`) },
+    { html: inline([
+      [{label:"Добавить услугу", route:"adminServiceNew"}],
+      [{label:"Изменить цены", route:"adminPrices"}, {label:"Удалить", route:"adminServiceDelete", cls:"danger"}],
+      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
+    ]) }
+  ];
+}
+
+function screenAdminServiceNew() {
+  return [
+    { html: textBubble(`<div class="kicker">Новая услуга</div><div class="display">Добавить<br>ритуал.</div><div class="receipt">
+      <div class="receipt-line"><span>Название</span><b>Уход для рук</b></div>
+      <div class="receipt-line"><span>Цена</span><b>3 900 ₽</b></div>
+      <div class="receipt-line"><span>Длительность</span><b>1 час</b></div>
+      <div class="receipt-line"><span>Фото</span><b>Добавить обложку</b></div>
+    </div><div class="small-note">Форма показывает, как будет выглядеть управление без изменения текущей бизнес-логики.</div>`) },
+    { html: inline([
+      [{label:"Сохранить", route:"adminServiceSave"}],
+      [{label:"Отмена", route:"adminServices"}]
+    ]) }
+  ];
+}
+
+function screenAdminSchedule() {
+  return [
+    { html: textBubble(`<div class="kicker">Расписание · декабрь</div><div class="display">5–9 декабря</div><div class="admin-list">
+      <div class="admin-line"><span>сб, 5 дек</span><b>6 окон · 1 занято</b></div>
+      <div class="admin-line"><span>вс, 6 дек</span><b>6 окон · 1 занято</b></div>
+      <div class="admin-line"><span>пн, 7 дек</span><b>выходной</b></div>
+      <div class="admin-line"><span>вт, 8 дек</span><b>6 окон · 0 занято</b></div>
+      <div class="admin-line"><span>ср, 9 дек</span><b>6 окон · 0 занято</b></div>
+    </div><div class="small-note">Генерация и удаление свободных окон — без изменения booked-записей.</div>`) },
+    { html: inline([
+      [{label:"Сгенерировать окна", route:"adminGenerate"}],
+      [{label:"Удалить свободные", route:"adminDeleteFree", cls:"danger"}],
+      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
+    ]) }
+  ];
+}
+
+function screenAdminClients() {
+  return [
+    { html: textBubble(`<div class="kicker">Клиенты · 248</div><div class="display">Постоянные<br>гости.</div><div class="admin-list">
+      <div class="admin-row"><span class="time">АМ</span><span><b>Анна Морозова</b><small>4 визита · предпочитает нюд</small></span><span class="price">постоянная</span></div>
+      <div class="admin-row"><span class="time">МК</span><span><b>Мария Ким</b><small>2 визита · наращивание</small></span><span class="price">новая</span></div>
+      <div class="admin-row"><span class="time">СЛ</span><span><b>Софья Лебедева</b><small>7 визитов · брови</small></span><span class="price">VIP</span></div>
+    </div><div class="small-note">Заметки и чёрный список остаются в существующей логике.</div>`) },
+    { html: inline([
+      [{label:"Все клиенты", route:"adminClients"}],
+      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
+    ]) }
+  ];
+}
+
+function screenAdminStats() {
+  return [
+    { html: textBubble(`<div class="kicker">Статистика · неделя</div><div class="display">18 400 ₽</div><div class="admin-grid"><div class="metric"><strong>12</strong><span>визитов</span></div><div class="metric"><strong>4,9</strong><span>средний чек</span></div><div class="metric"><strong>8</strong><span>новых</span></div></div><div class="admin-list"><div class="admin-line"><span>Популярная услуга</span><b>Маникюр</b></div><div class="admin-line"><span>Загрузка</span><b>76%</b></div><div class="admin-line"><span>Возвраты</span><b>64%</b></div></div><div class="small-note">Показатели демонстрационные, структура — как в текущей админке.</div>`) },
+    { html: inline([
+      [{label:"За неделю", route:"adminStats"}, {label:"За месяц", route:"adminStats"}],
+      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
+    ]) }
+  ];
+}
+
+function screenAdminBroadcast() {
+  return [
+    { html: textBubble(`<div class="kicker">Рассылка · 248 получателей</div><div class="display">Тихое<br>напоминание.</div><div class="body">«Добрый вечер. В декабре появились два новых окна — 8 и 9 декабря. Если хотите встать в лист ожидания, ответьте на это сообщение.»</div><div class="small-note">Перед отправкой мастер видит текст, аудиторию и подтверждение. Заблокировавшие бота исключаются.</div>`) },
+    { html: inline([
+      [{label:"Проверить и отправить", route:"adminBroadcastConfirm"}],
+      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
+    ]) }
+  ];
+}
+
+function screenAdminBroadcastConfirm() {
+  return [
+    { html: textBubble(`<div class="kicker">Подтверждение</div><div class="display">Отправить<br>248 гостям?</div><div class="body">Сообщение уйдёт только тем, кто не заблокировал бота. Это действие нельзя отменить.</div><div class="receipt"><div class="receipt-line"><span>Получатели</span><b>248</b></div><div class="receipt-line"><span>Текст</span><b>2 строки</b></div><div class="receipt-line"><span>Подпись</span><b>MAISON ÉLAN</b></div></div>`) },
+    { html: inline([
+      [{label:"Подтвердить рассылку", route:"adminBroadcastSend"}],
+      [{label:"Назад", route:"adminBroadcast"}]
+    ]) }
+  ];
+}
+
+function screenAdminSettings() {
+  return [
+    { html: textBubble(`<div class="kicker">Оформление</div><div class="display">Ваш<br>характер.</div><div class="receipt">
+      <div class="receipt-line"><span>Студия</span><b>MAISON ÉLAN</b></div>
+      <div class="receipt-line"><span>Мастер</span><b>Алина Ковалёва</b></div>
+      <div class="receipt-line"><span>Баннер</span><b>hero.webp</b></div>
+      <div class="receipt-line"><span>Палитра</span><b>Milk &amp; graphite</b></div>
+    </div><div class="swatches" aria-label="Палитра"><i></i><i></i><i></i><i></i></div><div class="small-note">В реальном боте значения читаются из конфигурации мастера, а не из кода.</div>`) },
+    { html: inline([
+      [{label:"Сохранить оформление", route:"adminSettingsSave"}],
+      [{label:"Назад", route:"back"}, {label:"В кабинет", route:"adminHome"}]
+    ]) }
+  ];
+}
+
+function screenParts() {
+  if (state.mode === "admin") {
+    if (state.screen === "adminBookings") return screenAdminBookings();
+    if (state.screen === "adminServices") return screenAdminServices();
+    if (state.screen === "adminServiceNew") return screenAdminServiceNew();
+    if (state.screen === "adminSchedule") return screenAdminSchedule();
+    if (state.screen === "adminClients") return screenAdminClients();
+    if (state.screen === "adminStats") return screenAdminStats();
+    if (state.screen === "adminBroadcast") return screenAdminBroadcast();
+    if (state.screen === "adminBroadcastConfirm") return screenAdminBroadcastConfirm();
+    if (state.screen === "adminSettings") return screenAdminSettings();
+    return screenAdminHome();
+  }
+  if (state.screen === "services") return screenServices();
+  if (state.screen === "service") return screenService();
+  if (state.screen === "dates") return screenDates();
+  if (state.screen === "times") return screenTimes();
+  if (state.screen === "confirm") return screenConfirm();
+  if (state.screen === "success") return screenSuccess();
+  if (state.screen === "my") return screenMy();
+  if (state.screen === "cancelAsk") return screenCancelAsk();
+  if (state.screen === "cancelled") return screenCancelled();
+  if (state.screen === "portfolio") return screenPortfolio();
+  if (state.screen === "notifications") return screenNotifications();
+  if (state.screen === "contacts") return screenContacts();
+  if (state.screen === "help") return screenHelp();
+  return screenHome();
+}
+
+function render() {
+  phone.classList.toggle("concept-c", state.concept === "C");
+  document.getElementById("headerStatus").textContent = state.mode === "admin" ? "online · кабинет мастера" : "online";
+  document.getElementById("headerAvatar").textContent = state.mode === "admin" ? "A" : "M";
+  modeToggle.textContent = state.mode === "admin" ? "Клиентский режим" : "Кабинет мастера";
+  conceptButtons.forEach(button => {
+    const active = button.dataset.concept === state.concept;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const showReply = state.mode === "client" && state.concept !== "C" && ["home", "services", "my", "portfolio"].includes(state.screen);
+  reply.classList.toggle("is-hidden", !showReply);
+  chat.innerHTML = `<div class="date-divider">Сегодня</div>`;
+  if (state.echo) chat.insertAdjacentHTML("beforeend", userBubble(state.echo));
+  const parts = screenParts();
+  parts.forEach(part => {
+    chat.insertAdjacentHTML("beforeend", part.html);
+    if (part.html.includes('<div class="inline">')) {
+      const inlineNode = chat.lastElementChild;
+      const inner = inlineNode.querySelector(".inline");
+      if (inner) {
+        const detached = inner;
+        inlineNode.removeChild(inner);
+        chat.appendChild(detached);
+      }
+    }
+  });
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function handle(route, data = {}) {
+  if (route === "back") { back(); return; }
+  if (route === "home") {
+    history = [];
+    go("home", {}, {remember:false, echo:"/start"});
+    return;
+  }
+  if (route === "services") { go("services"); return; }
+  if (route === "service") { go("service", {serviceId:data.id}); return; }
+  if (route === "dates") { go("dates", {reschedule:false}); return; }
+  if (route === "reschedule") { go("dates", {reschedule:true}); return; }
+  if (route === "date") { go("times", {date:data.date}); return; }
+  if (route === "time") {
+    if (isBusy(data.time)) {
+      toast("Это время только что заняли. Выберите другое.");
+      return;
+    }
+    go("confirm", {time:data.time});
+    return;
+  }
+  if (route === "confirm") {
+    go("success", {booking:"active"});
+    return;
+  }
+  if (route === "my") { go("my"); return; }
+  if (route === "cancelAsk") { go("cancelAsk"); return; }
+  if (route === "cancel") { go("cancelled", {booking:"cancelled"}); return; }
+  if (route === "keep") { back(); return; }
+  if (route === "portfolio") { go("portfolio", {portfolio:0, portfolioCat:"all"}); return; }
+  if (route === "portfolioCat") { go("portfolio", {portfolioCat:data.cat, portfolio:0}); return; }
+  if (route === "portfolioPrev" || route === "portfolioNext") {
+    const items = state.portfolioCat === "all" ? PORTFOLIO : PORTFOLIO.filter(p => p.cat === state.portfolioCat);
+    const delta = route === "portfolioNext" ? 1 : -1;
+    go("portfolio", {portfolio:(state.portfolio + delta + items.length) % items.length});
+    return;
+  }
+  if (route === "contacts") { go("contacts"); return; }
+  if (route === "help") { go("help"); return; }
+  if (route === "notifications") { go("notifications"); return; }
+  if (route === "calendar") { toast("Ссылка на календарь откроется в Telegram."); return; }
+  if (route === "write") { toast("Откроется личный чат с мастером."); return; }
+  if (route === "route") { toast("Маршрут: Малый Козихинский пер., 7."); return; }
+  if (route === "switchClient") {
+    state = {...INITIAL, concept:state.concept, mode:"client", screen:"home", echo:"/start"};
+    history = [];
+    render();
+    return;
+  }
+  if (route === "adminHome") { go("adminHome"); return; }
+  if (route === "adminBookings") { go("adminBookings"); return; }
+  if (route === "adminServices") { go("adminServices"); return; }
+  if (route === "adminServiceNew") { go("adminServiceNew"); return; }
+  if (route === "adminServiceSave") { toast("Услуга сохранена в демо-режиме."); go("adminServices", {}, {remember:false}); return; }
+  if (route === "adminServiceDelete") { toast("Удаление защищено: сначала проверяются активные записи."); return; }
+  if (route === "adminPrices") { toast("Редактирование цен — в следующей итерации."); return; }
+  if (route === "adminSchedule") { go("adminSchedule"); return; }
+  if (route === "adminGenerate") { toast("Свободные окна сгенерированы в демо-режиме."); return; }
+  if (route === "adminDeleteFree") { toast("Свободные окна удалены; записи клиентов не тронуты."); return; }
+  if (route === "adminClients") { go("adminClients"); return; }
+  if (route === "adminStats") { go("adminStats"); return; }
+  if (route === "adminBroadcast") { go("adminBroadcast"); return; }
+  if (route === "adminBroadcastConfirm") { go("adminBroadcastConfirm"); return; }
+  if (route === "adminBroadcastSend") { toast("Рассылка запущена: 248 получателей."); go("adminHome", {}, {remember:false}); return; }
+  if (route === "adminSettings") { go("adminSettings"); return; }
+  if (route === "adminSettingsSave") { toast("Оформление сохранено в демо-режиме."); go("adminHome", {}, {remember:false}); return; }
+}
+
+chat.addEventListener("click", event => {
+  const button = event.target.closest("button[data-route]");
+  if (!button) return;
+  handle(button.dataset.route, button.dataset);
+});
+reply.addEventListener("click", event => {
+  const button = event.target.closest("button[data-route]");
+  if (!button) return;
+  const label = button.textContent.trim();
+  if (button.dataset.route === "services") {
+    history = [];
+    go("services", {}, {remember:false, echo:label});
+  } else if (button.dataset.route === "my") {
+    history = [];
+    go("my", {}, {remember:false, echo:label});
+  } else if (button.dataset.route === "portfolio") {
+    history = [];
+    go("portfolio", {portfolio:0, portfolioCat:"all"}, {remember:false, echo:label});
+  }
+});
+conceptButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    state = {...INITIAL, concept:button.dataset.concept, screen:"home", echo:"/start"};
+    history = [];
+    render();
+  });
+});
+modeToggle.addEventListener("click", () => {
+  if (state.mode === "admin") {
+    state = {...INITIAL, concept:state.concept, mode:"client", screen:"home", echo:"/start"};
+    history = [];
+  } else {
+    state = {...INITIAL, concept:state.concept, mode:"admin", screen:"adminHome", echo:"/admin"};
+    history = [];
+  }
+  render();
+});
+document.getElementById("reset").addEventListener("click", () => {
+  state = {...INITIAL, concept:state.concept};
+  history = [];
+  render();
+});
+document.querySelector(".header-back").addEventListener("click", back);
+
+render();
+</script>
+</body>
+</html>
